@@ -1,0 +1,21 @@
+[tracked files matching secret-like content patterns; paths only]
+goDNS/HEAD:test_bot.sh
+goDNS/HEAD:test_structure.sh
+goDNS/HEAD:test_webui.sh
+goInstaller/HEAD:test_goinstaller.sh
+goVLESS/HEAD:ai-bridge/claude-codex/016-codex-post-fixes-and-bot-proposal-audit.md
+goVLESS/HEAD:ai-bridge/claude-codex/026-codex-fix-report-agent-audit.md
+goVLESS/HEAD:phase-a/webapp/dist/design/wizard.js
+goVLESS/HEAD:phase-a/webapp/dist/design/wizard.jsx
+goVLESS/HEAD:templates_catalog.json
+goamnezia_pro/HEAD:goamnezia-bot/config.example.env
+goamnezia_pro/HEAD:templates_catalog.json
+goamnezia_pro/HEAD:tests/test_admin_features.py
+goamnezia_pro/HEAD:tests/test_admin_http.py
+goamnezia_pro/HEAD:tests/test_bot_features.py
+goamnezia_pro/HEAD:tests/test_core_read.py
+gotelegram_pro/HEAD:templates_catalog.json
+[filename exclusions applied to copied artifact trees]
+*.env *.env.* *.pem *.key *credentials* *cookie* *token* *secret*
+[manual review note]
+Git bundles preserve history and are not certified for publication; review before pushing to any external Git host.

@@ -1,0 +1,320 @@
+
+== goDNS ==
+origin	https://github.com/anten-ka/goDNS.git (fetch)
+origin	https://github.com/anten-ka/goDNS.git (push)
+[local branches]
+* main 1fbc2a0 [origin/main] Версия 1.0.1: первый выпуск из main, запасной номер в панели больше не отстаёт
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/dev
+  origin/main
+[tags]
+[submodules]
+[recent]
+1fbc2a09c0a27e89bbdd4692551334c58b07d282 2026-09-12T16:12:43+03:00 Версия 1.0.1: первый выпуск из main, запасной номер в панели больше не отстаёт
+2ad421b7fdef1ea0170fba7276330866d044d7c8 2026-09-12T15:48:59+03:00 goDNS Pro: имя продукта на всех экранах, ветка распространения — main (0.32.1)
+9e24d0858e3713bca7c92712e88ca5c2504514fe 2026-09-08T17:10:49+03:00 Лимит запросов вместо бана: роутер за Forkop больше не выпадает на минуту (0.32.0)
+ddd3096753a88347a4fbba4f25443fce7ddc0efe 2026-09-02T16:57:31+03:00 Бот: у пройденного шага не остаётся живой «Отмена» (0.31.4)
+42869ffae7f7049c0f26ac2df8994685a63669f1 2026-09-02T16:37:11+03:00 Бот падал на Ubuntu 26.04: Python 3.14 не создаёт цикл событий неявно (0.31.3)
+
+== goInstaller ==
+origin	https://github.com/anten-ka/goInstaller.git (fetch)
+origin	https://github.com/anten-ka/goInstaller.git (push)
+[local branches]
+* main 00d2ea1 [origin/main: behind 95] 1.0.12: без сети «Аркада» не опрашивает GitHub и по таймеру меню
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/main
+  origin/next
+  origin/test
+  origin/test-shield
+  origin/versions
+[tags]
+[submodules]
+[recent]
+00d2ea1c7f8c5d806b92258a154783222b6ba607 2026-10-13T17:36:24+03:00 1.0.12: без сети «Аркада» не опрашивает GitHub и по таймеру меню
+2f4fca1ee8dad9008c758a60cbd69bbbbf0a87e9 2026-10-13T17:29:26+03:00 1.0.11: «Аркада» — свободные порты функций одной строкой на экране проверки
+38ad5611794202ffd146c94a91ec529e5d372906 2026-10-13T17:19:29+03:00 1.0.10: goKaskad pro 3 — язык из goInstaller при первой установке, порты его функций в проверке
+ba12e7f0ac9e0661bee01551d7e7a97eb7a24d9e 2026-10-13T13:29:01+03:00 1.0.9: goKaskad pro 3 из ветки dev — ставится, обновляется, не откатывается на 2.x
+887e6938caf64167959b4e2cd03524421e24746a 2026-10-11T11:54:57+03:00 1.0.8: служба продукта — только та, что стоит
+
+== goVLESS ==
+origin	https://github.com/anten-ka/goVLESS.git (fetch)
+origin	https://github.com/anten-ka/goVLESS.git (push)
+[local branches]
+* main 996a482 [origin/main] fix: статус берёт версию 3X-UI у панели, а не устаревшую из конфига; 1.4.8
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/claude/zealous-pasteur-tifvfy
+  origin/lite-club
+  origin/main
+  origin/qa-wave-1-2-fixes
+  origin/rc1
+  origin/test
+[tags]
+backup/dev-pre-bot-egress
+backup/main-pre-1.3.2
+backup/main-pre-1.3.3
+backup/main-pre-1.3.4
+backup/main-pre-1.3.5
+backup/main-pre-1.3.6
+backup/rc1-pre-conn-fix-2026-06-11
+pre-lite-backport-20260629
+v1.0
+v1.1
+v1.3.0
+v1.3.1
+v1.3.2
+v1.3.3
+v1.3.4
+v1.3.5
+v1.3.6
+v1.4.0
+v1.4.1
+v1.4.5
+v1.4.7
+v1.4.8
+[submodules]
+[recent]
+996a4829ebd53d9bfd41e2cc1ce11f8f906404d1 2026-10-24T22:20:17+03:00 fix: статус берёт версию 3X-UI у панели, а не устаревшую из конфига; 1.4.8
+2a399c76ff2fa152318ade260277570d6e44e45e 2026-10-24T18:40:29+03:00 fix: «Pro — авто» сохраняет версию 3X-UI в config.json; 1.4.8
+dc20c4e5f002236eac675ec2c78aae19b57bf8f8 2026-10-04T17:20:06+03:00 test(egress): T6–T8 считают строки через grep -c, а не wc -l
+1c75ee28fdabcf77568447a7c2aa1559a9f44f52 2026-10-04T17:20:06+03:00 fix: версия с GitHub — разбором JSON, а не построчно (xray для «Прокси для API Telegram», 3X-UI в «Pro — авто»); 1.4.7
+fb6c2aa102e6b12540f82f4ac81b3d2fb7415c7a 2026-09-23T22:10:57+03:00 fix: Pro + панель 2.x — «Удалить ВСЁ» без хвостов, ключ сессий панели не показывается, repair/backup с переводами; 1.4.6
+
+== go_warp_pro ==
+origin	https://github.com/anten-ka/go_warp_pro.git (fetch)
+origin	https://github.com/anten-ka/go_warp_pro.git (push)
+[local branches]
+* main f65ee7e [origin/main] README: 2.5.2 review fixes (rule addresses, kernels without wireguard, stopped containers)
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/alfa-v2
+  origin/alpha
+  origin/main
+  origin/test
+  origin/test-v12-keys
+  origin/v2.4-menu
+[tags]
+v1
+v2.2
+v2.3
+[submodules]
+[recent]
+f65ee7e81529a72b6e92cbbadb6f2d3860ee9f68 2026-09-29T14:36:15+03:00 README: 2.5.2 review fixes (rule addresses, kernels without wireguard, stopped containers)
+8ae80778348a833ff00f98869642d117dd754c0a 2026-09-29T14:29:25+03:00 v2.5.2: review fixes — kernel check, resume device check, block tag, rule addresses
+316126b5211d4f233e33c9eba8b26413223552d3 2026-09-29T13:54:07+03:00 README: 2.5.2 notes on start.sh block self-heal and upgrade without containers
+61f179aa3ad9a6f8df67d87eb5578f2ce2287fc2 2026-09-29T13:41:27+03:00 v2.5.2: health puts back a start.sh block removed from outside
+f5696a17953b91367f3be9ded702091c2204f7c3 2026-09-29T13:26:51+03:00 v2.5.2: compatibility fixes for goAmnezia pro 1.0.4
+
+== goamnezia_pro ==
+origin	https://github.com/anten-ka/goamnezia_pro.git (fetch)
+origin	https://github.com/anten-ka/goamnezia_pro.git (push)
+[local branches]
+* main 407c365 [origin/main: behind 328] Учёт: 1.0.11 — выпуск проверен, стенд 168 переведён на main (M5, s168-119: снимок PASS 199 / FAIL 0)
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/dev
+  origin/main
+  origin/test
+[tags]
+v1.0.1
+v1.0.11
+v1.0.13
+v1.0.2
+v1.0.3
+v1.0.4
+v1.0.5
+v1.0.6
+v1.0.7
+v1.0.8
+[submodules]
+[recent]
+407c36536ae404c4c6536d2d4cf0d961ca61d699 2026-10-08T10:50:51+03:00 Учёт: 1.0.11 — выпуск проверен, стенд 168 переведён на main (M5, s168-119: снимок PASS 199 / FAIL 0)
+2ab588eeb5b3f8f90d133a76f2ae3a278c90ef25 2026-10-08T10:40:11+03:00 1.0.11: выпуск — строка версии в README, дата в журнале, учёт: раздел выпуска и «После 1.0.11»
+3c32985e1ec7de8e267a2ca35fc766f796cc1ee1 2026-10-07T00:11:04+03:00 Версия 1.0.11 (dev; 1.0.9 и 1.0.10 отдельно не выпускались, main не трогаем): «Что нового» — полная ссылка после 2FA, подхват на одной подсети, подписи 2.0/3.1 по линии, быстрая панель, длинная vpn:// в SSH
+d92efcbfc1898b42e159ae250f30e253092e31c4 2026-10-06T23:22:59+03:00 Учёт находок: TEST-FLAKE-03 исправлено (cdfffe9)
+cdfffe9da5865cb2aea5dc2ef20a4cc39c8ca959 2026-10-06T23:13:57+03:00 TEST-FLAKE-03: test_admin_http проверяет последний вызов моста без фоновых чтений (снимки status, traffic, адресов могут встать после)
+
+== gotelegram_mtproxy ==
+origin	https://github.com/anten-ka/gotelegram_mtproxy.git (fetch)
+origin	https://github.com/anten-ka/gotelegram_mtproxy.git (push)
+[local branches]
+* main 82919cd [origin/main] Update setup_gotelegram.sh
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/main
+[tags]
+[submodules]
+[recent]
+82919cdf626da7ce72e638df9f14c8300c37b986 2026-02-13T20:53:25+03:00 Update setup_gotelegram.sh
+7dcdef1d49765a430c21436869b0196ffa05adb5 2026-02-13T20:50:36+03:00 Update setup_gotelegram.sh
+62643678e0cf288ea729d0e8586b95dcc0f7c8b7 2026-02-13T20:48:17+03:00 Update setup_gotelegram.sh
+453a2bdde623cb0e4fe778e86913d14217b5d15e 2026-02-13T20:46:27+03:00 Update setup_gotelegram.sh
+9fb57b1ada69a82317ca94aed9689d4ae0b99f29 2026-02-13T20:45:18+03:00 Update setup_gotelegram.sh
+
+== gotelegram_pro ==
+origin	https://github.com/anten-ka/gotelegram_pro.git (fetch)
+origin	https://github.com/anten-ka/gotelegram_pro.git (push)
+[local branches]
+* main 62a1fc7 [origin/main: behind 1] 2.10.50: pro ставится поверх бесплатного MTProxy, а бесплатный скрипт больше не затирает pro
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/dev
+  origin/main
+  origin/rc1
+[tags]
+backup-before-mekofix
+release-main-20260426
+rollback-alfa-20260426
+rollback-alfa-test-20260426
+rollback-codex-20260426
+rollback-main-20260426
+rollback-main-20260611
+rollback-main-20260613
+rollback-main-pre-2.7.9
+rollback-pre-2.7.4
+rollback-pre-v2.7.2
+rollback-pre-v2.7.3
+rollback-test-20260426
+v1.0
+v2.2.1
+v2.3.0
+v2.3.1
+v2.4.0
+v2.4.1
+v2.4.10
+v2.4.3
+v2.4.4
+v2.4.6
+v2.5.0
+v2.5.0-alfa
+v2.5.0-alpha.1
+v2.5.0-beta.1
+v2.6.3
+v2.7.0
+v2.7.1
+v2.7.10
+v2.7.11
+v2.7.12
+v2.7.13
+v2.7.14
+v2.7.15
+v2.7.16
+v2.7.17
+v2.7.18
+v2.7.19
+v2.7.2
+v2.7.20
+v2.7.21
+v2.7.22
+v2.7.23
+v2.7.24
+v2.7.24-rc1-main
+v2.7.3
+v2.7.4
+v2.7.5
+v2.7.6
+v2.7.7
+v2.7.8
+v2.7.9
+v2.8.0
+v2.8.1
+v2.8.2
+v2.8.3
+v2.8.4
+v2.9.0
+v2.9.1
+[submodules]
+[recent]
+62a1fc75ce3c48e238e9f09be269077056e3f57c 2026-09-23T18:12:09+03:00 2.10.50: pro ставится поверх бесплатного MTProxy, а бесплатный скрипт больше не затирает pro
+77c982fe8d9505d60071b9ceacb7d00b98e772c7 2026-09-13T12:27:02+03:00 2.10.49: версия продукта живёт в одном месте, шапки модулей больше не врут
+3a2f4e63bccdc85b2d6743476086272827563298 2026-09-13T11:45:48+03:00 2.10.48: самопроверка WEB-моста всегда врала «не отдаётся» из-за pipefail
+0ffcb248489fca0dbcc080dc95753c2ffd014c92 2026-09-12T22:23:01+03:00 2.10.47: убран служебный файл среды, попавший в прошлый снимок
+832bbfb299b1caaff9e23f540e2bc6f8e70e0c0f 2026-09-12T22:22:29+03:00 2.10.47 — установочная ветка: WARP-egress включается на свежих серверах
+
+== govless-lite-version ==
+origin	https://github.com/anten-ka/govless-lite-version.git (fetch)
+origin	https://github.com/anten-ka/govless-lite-version.git (push)
+[local branches]
+* main b841c7b [origin/main] fix(apt): ждать освобождения apt-лока до 15 мин вместо 120с + apt сам ждёт (DPkg::Lock::Timeout=300) + понятные сообщения с прогрессом — на свежезагруженном сервере unattended-upgrades держит лок 10-15 мин, установка падала с "APT lock timeout (120s)"; bump 1.3.6
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/dev
+  origin/main
+  origin/sni-picker
+  origin/test
+[tags]
+backup/main-pre-1.3.2
+backup/main-pre-1.3.3
+backup/main-pre-1.3.4
+backup/main-pre-1.3.5
+backup/main-pre-1.3.6
+pre-govless-20260629
+v1.1-lite-club
+v1.3.0
+v1.3.1
+v1.3.2
+v1.3.3
+v1.3.4
+v1.3.5
+v1.3.6
+[submodules]
+[recent]
+b841c7be762d3779d229c60b055a22ebe2ecaf5d 2026-08-08T20:42:34+03:00 fix(apt): ждать освобождения apt-лока до 15 мин вместо 120с + apt сам ждёт (DPkg::Lock::Timeout=300) + понятные сообщения с прогрессом — на свежезагруженном сервере unattended-upgrades держит лок 10-15 мин, установка падала с "APT lock timeout (120s)"; bump 1.3.6
+1f6f8eb2e7a385f83c879df13e3f850ef4dc2361 2026-08-07T17:19:57+03:00 bump: 1.3.4 → 1.3.5 — синхронизация номера версии с goVLESS main (хотфикс 1.3.5 касался только Telegram-бота, которого в Lite нет; изменений кода не требуется)
+6db844dce2908b1a77eb9d200719a6508752aa30 2026-07-20T12:09:38+03:00 fix(reinstall): проверять reality_inbound_serving ДО пересоздания — убирает красную "port already used" при переустановке, dim auto_config_reuse
+8a339b61fd0a76554cf74964049a50a12acf0537 2026-07-20T11:44:36+03:00 fix(reinstall): ярлык govless вынесен в install_govless_shortcut() + вызов в main() — срабатывает всегда, в т.ч. при переустановке поверх рабочей панели
+006a331ba787a6a16a3479c72e7d8877283f1132 2026-07-20T11:12:32+03:00 fix(reinstall): ярлык govless всегда свежий; своя недоустановка (есть creds) идёт в чистую автонастройку, а не в foreign-gate; bump 1.3.4
+
+== kaskad ==
+origin	https://github.com/anten-ka/kaskad.git (fetch)
+origin	https://github.com/anten-ka/kaskad.git (push)
+[local branches]
+* main 68885d5 [origin/main] Update README.md
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/main
+[tags]
+v1.0
+v1.1
+[submodules]
+[recent]
+68885d518e60a6e6dd9f52f4f06c6e63baa0dc23 2026-02-21T13:43:35+03:00 Update README.md
+a59de208be97e68f6ac4b72f1a86ec76eb160926 2026-02-21T13:42:28+03:00 Update README.md
+0611f9d03205f23d66d8bf4ced1fad8388eb43e3 2026-02-21T13:42:04+03:00 Update README.md
+0075f444df99ac783e9ed341a916be158b7aa02c 2026-02-21T13:41:08+03:00 Update README.md
+d1174ea54aa87ca37c586177de6f24ea33e366c9 2026-02-21T13:39:51+03:00 Update README.md
+
+== kaskad-pro ==
+origin	https://github.com/anten-ka/kaskad-pro.git (fetch)
+origin	https://github.com/anten-ka/kaskad-pro.git (push)
+[local branches]
+* main 05e2c1a6 [origin/main] Безопасность: v2.13.2 — запись в README (RU/EN) и совет перезагрузить сервер после обновления
+[remote branches]
+  origin/HEAD -> origin/main
+  origin/backup/pre-v2.5
+  origin/claude/awg-core-disk-first
+  origin/dev
+  origin/k3
+  origin/k3-next
+  origin/main
+  origin/media
+  origin/test
+[tags]
+backup-pre-v2.5-20260624
+v2.10
+v2.11
+v2.13
+v2.3
+v2.5
+v2.6-pre-egress-tui
+v2.8
+v2.9
+[submodules]
+[recent]
+05e2c1a626b4e0c7c640a271554d377058ed6978 2026-10-17T03:32:15+03:00 Безопасность: v2.13.2 — запись в README (RU/EN) и совет перезагрузить сервер после обновления
+416841d599ed2a0c130057b3efe425b3b4a4a635 2026-10-17T02:43:46+03:00 Безопасность: v2.13.2, круг 3 — нога AmneziaWG с плохим адресом снимается
+5112177620c4c83f5e3e866b4f7c92598f5e45e2 2026-10-17T02:41:52+03:00 Безопасность: v2.13.2, круг 3 — порт как у urllib, Address клиента AmneziaWG, рамки под длину версии
+7004b9538b42615ffed85e04108247963466582d 2026-10-17T01:47:59+03:00 Безопасность: v2.13.2, круг 2 — IPv6 с зоной, Address AmneziaWG, самотест без сети
+fce4197a38041faed96951dafa0bff3b61517a5a 2026-10-16T23:27:16+03:00 Безопасность: v2.13.2 — адрес ключа проверяется, хост и порт не попадают в текст команды

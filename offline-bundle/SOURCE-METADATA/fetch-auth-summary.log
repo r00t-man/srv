@@ -1,0 +1,31 @@
+From https://github.com/anten-ka/goInstaller
+   00d2ea1..d10486d  main        -> origin/main
+ * [new branch]      test        -> origin/test
+ * [new branch]      test-shield -> origin/test-shield
+ + 121537f...6a69cbb versions    -> origin/versions  (forced update)
+From https://github.com/anten-ka/goVLESS
+   996a482..7478345  test       -> origin/test
+From https://github.com/anten-ka/goamnezia_pro
+   407c365..9d8331c  main       -> origin/main
+   6015881..9f9d86c  dev        -> origin/dev
+ * [new branch]      test       -> origin/test
+ * [new tag]         v1.0.13    -> v1.0.13
+From https://github.com/anten-ka/gotelegram_pro
+   62a1fc7..0f80a63  main       -> origin/main
+   9c701a4..3376544  dev        -> origin/dev
+From https://github.com/anten-ka/kaskad-pro
+   8582b624..1f5bfd93  dev        -> origin/dev
+ * [new branch]        media      -> origin/media
+   8582b624..1f5bfd93  test       -> origin/test
+From https://github.com/anten-ka/goInstaller
+   b7228d8..d10486d  main       -> main
+   5a6f150..d10486d  test       -> test
+ + 2cedea9...6a69cbb versions   -> versions  (forced update)
+From https://github.com/anten-ka/kaskad-pro
+ * [new branch]        backup/pre-v2.5            -> backup/pre-v2.5
+ * [new branch]        claude/awg-core-disk-first -> claude/awg-core-disk-first
+ * [new branch]        dev                        -> dev
+ * [new branch]        k3                         -> k3
+ * [new branch]        k3-next                    -> k3-next
+ * [new branch]        media                      -> media
+ * [new branch]        test                       -> test

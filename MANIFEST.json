@@ -1,0 +1,25 @@
+{
+  "name": "Honest VPN clean local deploy",
+  "date": "2026-11-27",
+  "brand": "Honest VPN",
+  "bot_url": "https://t.me/Honest_vpn_8_bot",
+  "status_url": "https://status.h0nest.men/",
+  "entrypoint": "offline-bundle/bin/goinstall",
+  "kaskad_pro_3": "offline-bundle/kaskad-pro-dev",
+  "kaskad_version": "3.3.7.26",
+  "qr_present": false,
+  "installers_run": false,
+  "system_settings_changed": false,
+  "git_push": false,
+  "excluded": [
+    ".git",
+    "git-bundles",
+    "github-mirror",
+    "tests",
+    "ai-bridge",
+    "handoff",
+    "old archives",
+    "secret-like files"
+  ],
+  "file_count": 1841
+}

@@ -1,0 +1,11 @@
+repo	head	branch	upstream	dirty	local_branches	remote_branches	tags	git_size
+goDNS	1fbc2a09c0a27e89bbdd4692551334c58b07d282	main	origin/main	0	1	3	0	
+goInstaller	00d2ea1c7f8c5d806b92258a154783222b6ba607	main	origin/main	0	1	6	0	
+goVLESS	996a4829ebd53d9bfd41e2cc1ce11f8f906404d1	main	origin/main	0	1	7	22	
+go_warp_pro	f65ee7e81529a72b6e92cbbadb6f2d3860ee9f68	main	origin/main	0	1	7	3	
+goamnezia_pro	407c36536ae404c4c6536d2d4cf0d961ca61d699	main	origin/main	0	1	4	10	
+gotelegram_mtproxy	82919cdf626da7ce72e638df9f14c8300c37b986	main	origin/main	0	1	2	0	
+gotelegram_pro	62a1fc75ce3c48e238e9f09be269077056e3f57c	main	origin/main	0	1	4	61	
+govless-lite-version	b841c7be762d3779d229c60b055a22ebe2ecaf5d	main	origin/main	0	1	5	14	
+kaskad	68885d518e60a6e6dd9f52f4f06c6e63baa0dc23	main	origin/main	0	1	2	2	
+kaskad-pro	05e2c1a626b4e0c7c640a271554d377058ed6978	main	origin/main	0	1	9	9	

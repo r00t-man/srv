@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export GOINST_NO_NET=1
+export GOINST_NO_SELF_INSTALL=1
+export GOINST_SRC_govless="$ROOT/products/goVLESS/main"
+export GOINST_REF_govless=main
+export GOINST_SRC_gotelegram="$ROOT/products/goTelegram-pro/main"
+export GOINST_REF_gotelegram=main
+export GOINST_SRC_godns="$ROOT/products/goDNS/main"
+export GOINST_REF_godns=main
+export GOINST_SRC_gokaskad="$ROOT/kaskad-pro-dev"
+export GOINST_REF_gokaskad=dev
+export KASKAD_SRC_DIR="$ROOT/kaskad-pro-dev"
+export GOINST_SRC_gowarp="$ROOT/products/goWARP-pro/main"
+export GOINST_REF_gowarp=main
+export GOINST_SRC_goamnezia="$ROOT/products/goAmnezia-pro/main"
+export GOINST_REF_goamnezia=main
+
+exec bash "$ROOT/goInstaller/go-installer.sh" "$@"

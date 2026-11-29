@@ -1,0 +1,8 @@
+generated_utc=2026-11-25T16:03:37Z
+hostname=backup-remna
+os=ubuntu 24.04
+arch=x86_64
+git=git version 2.43.0
+git_lfs=missing
+current_user=sadmin
+free_space=85G

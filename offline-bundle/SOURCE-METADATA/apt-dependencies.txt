@@ -1,0 +1,301 @@
+[available apt/package hints from static installer analysis]
+1607:        if [ "${3:-}" = install ] || docker exec "$c" sh -c "[ -f '$AWG_WARP_CONF' ]" 2>/dev/null; then
+1976:            apt-get update -y > /dev/null 2>&1
+1977:            apt-get install -y jq curl > /dev/null 2>&1
+2086:    apt-get update -y > /dev/null 2>&1
+2089:    apt-get install -y cloudflare-warp > /dev/null 2>"$install_err"
+617:    [ -n "${GOINST_TEST:-}" ] || command -v apt-get >/dev/null 2>&1 || die "$(bi "Нет apt-get — установщики продуктов на нём построены." "apt-get is missing — the product installers depend on it.")"
+1191:        if [ "$proc" = docker-proxy ] && [ "$self_reinstall" = yes ] && prod_uses_docker "$id"; then
+2665:# Чтобы после первого запуска была команда go-installer. При `bash <(curl…)`
+6365:        DEBIAN_FRONTEND=noninteractive apt-get -y -o DPkg::Lock::Timeout=600 update >/dev/null 2>&1 || true
+6366:        DEBIAN_FRONTEND=noninteractive apt-get -y -o DPkg::Lock::Timeout=600 install --no-install-recommends curl ca-certificates >/dev/null 2>&1 \
+6367:            || die "$(bi "Не удалось поставить curl." "Could not install curl.")"
+79:    fail "install_warp_3xui must capture apt install stderr for dependency diagnostics"
+156:if ! grep -q 'apt-get purge -y cloudflare-warp' <<< "$uninstall_3xui_body"; then
+709:            installed_at=$(tar -xzOf "$_snap" ./config.json 2>/dev/null | jq -r '.installed_at // empty' 2>/dev/null)
+1732:    echo -e "  ${DIM}$(tf install_arch_desc2 "$nginx_internal_port")${NC}"
+1743:    echo -e "  $(t install_cfg_port)       ${CYAN}443 (telemt + nginx)${NC}"
+2734:        log_info "$(t bot_install_python)"
+2742:            apt_update
+2748:            if ! apt_install "${pkg_list[@]}" python3-full; then
+2750:                apt_install "${pkg_list[@]}" || {
+2751:                    log_error "Failed to install Python packages. Run manually: apt install ${pkg_list[*]}"
+2756:            dnf install -y -q python3 python3-pip
+2758:            yum install -y -q python3 python3-pip
+2797:            # Try to fix by installing versioned python3.X-venv package
+2801:                log_info "reinstalling python${py_ver}-venv..."
+2802:                apt_install python3-venv python3-pip "python${py_ver}-venv" python3-full || \
+2803:                    apt_install python3-venv python3-pip "python${py_ver}-venv" || true
+2805:                python3 -m venv "$BOT_DIR/venv" || { log_error "venv still broken, aborting. Manual fix: apt install python${py_ver}-venv python3-pip"; return 1; }
+2818:        log_error "pip missing in venv — install python3-venv manually: apt install python3-venv python3-pip"
+3829:        # без шумного apt-get update если всё уже на месте.
+3171:            apt-get update -y > /dev/null 2>&1
+3172:            apt-get install -y iptables-persistent netfilter-persistent qrencode jq curl procps > /dev/null 2>&1
+3174:            dnf install -y iptables-services jq qrencode curl procps-ng > /dev/null 2>&1
+3176:            yum install -y iptables-services jq qrencode curl procps-ng > /dev/null 2>&1
+39:        apt-get update -qq && apt-get install -y -qq python3 python3-pip python3-venv
+41:        dnf install -y -q python3 python3-pip
+43:        yum install -y -q python3 python3-pip
+94:# советом «apt install python3.12-venv», то есть переставал ставить бота на
+96:# install.sh: и общий python3-venv, и версионный — имя пакета зависит от версии.
+101:        DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || true
+102:        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+116:        echo -e "${RED}  apt install python3-venv${NC}"
+317:ga() {  # ga <ss> <units> <nginx> <os> <installed> <docker> <режим>
+1338:gtpro()  { printf '#!/bin/bash\nexec bash /opt/gotelegram/install.sh "$@"\n' > "$FSG2/usr/local/bin/gotelegram"; printf '#!/bin/bash\n# goTelegram pro\ndocker inspect "$V1_CONTAINER_NAME"\n' > "$FSG2/opt/gotelegram/install.sh"; chmod +x "$FSG2/usr/local/bin/gotelegram"; }
+2318:for w in 'renew' 'force' 'revoke' 'delete' '--install-cert' '--remove' '--nginx' 'reconfigure'; do check hasnt "$csb" "$w"; done
+672:    fail "Phase-A Pro WebApp installer must target the real goVLESS nginx site"
+675:pass "Phase-A Pro WebApp installer wires snippet into real nginx site"
+747:    fail "Phase-A installer must add nginx worker users to govless group for WebApp RPC socket"
+749:    fail "Phase-A Pro installer must restart nginx so new group membership applies"
+998:    in_fn && /_install_certbot_deploy_hook/ { saw_hook=1 }
+1225:# apt_update / apt_install must NOT abort the whole install when a THIRD-PARTY
+1228:# broken extra repo must be tolerated, not fatal ("apt-get update failed").
+1230:    fail "apt_update must tolerate a broken third-party repo"
+1232:    fail "apt_install must retry past an unsigned/broken third-party repo"
+1234:pass "apt update/install tolerate a broken third-party repo (cloudflared GPG)"
+1405:grep -q '_apt_lock_wait()' phase-a/systemd/install/install_phase_a.sh || \
+1815:    fail "apt_install fallback must not disable signature checks for every repository (S-08)"; fi
+7789:# (admin-web/install_admin.sh --auto): python3, копия в /opt/goamnezia-admin,
+11384:# _ga_code_fingerprint — отпечаток кода на диске (install.sh, lib/*.sh, шаблоны nginx): по нему миграция
+11388:    cat "$SCRIPT_DIR/install.sh" "$LIB_DIR"/*.sh "$LIB_DIR"/nginx/* 2>/dev/null | sha256sum 2>/dev/null | awk '{print $1}'
+669:# ГРАБЛИ: install.sh писал конфиг curl с токеном под `umask 077` и НЕ
+62:I18N_RU[python_install]="Ставлю python3…"
+63:I18N_EN[python_install]="Installing python3…"
+64:I18N_RU[python_missing]="python3 не установлен и поставить его не удалось. Установите вручную: apt install python3"
+65:I18N_EN[python_missing]="python3 is missing and could not be installed. Install it manually: apt install python3"
+239:        DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || true
+240:        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 >/dev/null 2>&1 || true
+242:        dnf install -y -q python3 >/dev/null 2>&1 || true
+400:# От root: мост install.sh управляет docker и пишет /opt/goamnezia — тот же
+83:            dry_no_apt)   echo "dry run, the package is not installed" ;;
+416:        # Сухой прогон пакетов не ставит: apt-get update/install на машине разработчика или в CI меняет чужую
+420:            echo -e "  ${DIM}DRY: apt-get install -y ${cmd} — $(bs dry_no_apt)${NC}"
+424:        apt-get update -qq && apt-get install -y -qq "$cmd" >/dev/null 2>&1
+673:#      ошибкой не роняет install.sh, а молча теряет модуль), компиляция python-частей, install.sh --version тем
+69:install_nginx 2>&1 | tee -a "$LOG"
+73:install_certbot 2>&1 | tee -a "$LOG"
+51:apt-get update && apt-get install -y expect qrencode curl sqlite3
+23:apt-get update -qq >/dev/null 2>&1 || true; apt-get install -y -qq git curl >/dev/null 2>&1 || true
+98:I18N_RU[python_install]="Ставлю python3 и python3-venv…"
+99:I18N_EN[python_install]="Installing python3 and python3-venv…"
+100:I18N_RU[python_missing]="python3 не установлен и поставить его не удалось. Установите вручную: apt install python3 python3-venv"
+101:I18N_EN[python_missing]="python3 is missing and could not be installed. Install it manually: apt install python3 python3-venv"
+108:I18N_RU[venv_failed]="Не удалось создать venv. Поставьте пакет вручную: apt install python3-venv"
+109:I18N_EN[venv_failed]="Could not create the venv. Install the package manually: apt install python3-venv"
+110:I18N_RU[deps_install]="Ставлю зависимости (python-telegram-bot)…"
+111:I18N_EN[deps_install]="Installing dependencies (python-telegram-bot)…"
+336:        DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || true
+338:        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 python3-venv python3-pip \
+341:        dnf install -y -q python3 python3-pip >/dev/null 2>&1 || true
+1286:# От root: мост install.sh управляет docker и пишет /opt/goamnezia — тот же
+147:check "goamnezia-quota.service: oneshot, ExecStart=/bin/bash <GOAMNEZIA_DIR>/install.sh --action=quota-tick --json, GOAMNEZIA_WHO=timer, After=docker.service" \
+148:    'grep -q "^Type=oneshot$" "$SD/goamnezia-quota.service" && grep -q "^ExecStart=/bin/bash $GOAMNEZIA_DIR/install.sh --action=quota-tick --json$" "$SD/goamnezia-quota.service" && grep -q "^Environment=GOAMNEZIA_WHO=timer$" "$SD/goamnezia-quota.service" && grep -q "^After=docker.service" "$SD/goamnezia-quota.service"' "$(cat "$SD/goamnezia-quota.service")"
+351:check "quality.timers: девять таймеров, свои пять стоят, чужие четыре помечены owned=false" '[ "$(lget ".quality.timers|length")" = 9 ] && [ "$(lget "[.quality.timers[] | select(.owned) | .installed] | all")" = true ] && [ "$(lget "[.quality.timers[] | select(.owned)] | length")" = 5 ] && [ "$(lget "[.quality.timers[] | select(.name == \"backup\" or .name == \"cert-renew\") | .owned] | any")" = false ]' "$(jq -c '[.quality.timers[] | {name, installed, owned}]' <<<"$last" 2>/dev/null)"
+595:check "quality через install.sh: docker=true (демон отвечает после закрепления), docker_info называет рассогласование" \
+10:#   • по ЯВНОМУ вызову доустанавливает apt-пакеты (deps_install_missing).
+212:    log_dim "Обычно лечится: apt-get install -y linux-modules-extra-${kr} (и перезагрузка)"
+511:        log_dim "Вручную: sudo apt-get install -y ${pkgs}"
+528:    if ! DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o DPkg::Lock::Timeout=120 $pkgs 2>"$err"; then
+530:        DEBIAN_FRONTEND=noninteractive apt-get update -qq -o DPkg::Lock::Timeout=120 >/dev/null 2>&1 || true
+532:        if ! DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o DPkg::Lock::Timeout=120 $pkgs 2>"$err"; then
+30:# Зависимости (lib/common.sh, контракт §4.1): log_*, t/tf, apt_install,
+662:# install_docker.sh приложения. podman-docker подсовывает бинарник `docker`,
+667:        ga_dry_echo "apt-get install -y docker.io containerd && systemctl enable --now docker"
+679:            deps_install_missing --yes docker || { ga_err docker_install_failed "$(t docker_err_install)"; return 1; }
+680:        elif ! apt_install docker.io containerd; then
+681:            ga_err docker_install_failed "$(t docker_err_install)"
+51:# nginx у машины (раннер GitHub, сервер) — продукт его не ставит, и строки «DRY: apt-get install -y
+122:check "stderr: DRY apt-get install nginx (если nginx у машины нет) и systemctl enable --now nginx" \
+123:    '{ if [ "$HOST_NGINX" = 1 ]; then ! grep -q "DRY: apt-get install -y nginx" "$ERR"; else grep -q "DRY: apt-get install -y nginx" "$ERR"; fi; } && grep -q "DRY: systemctl enable --now nginx" "$ERR"' "$(errs)"
+91:I18N[install_pro_desc1]="nginx + SSL + HTML-шаблон + telemt."
+113:I18N[install_arch_desc2]="nginx обслуживает сайт на внутреннем порту %s"
+174:I18N[bot_install_python]="Установка Python3..."
+585:I18N[usr_qr_installing]="Ставлю qrencode для QR-кода…"
+586:I18N[usr_qr_missing]="QR недоступен: не установлен qrencode (apt-get install -y qrencode)"
+715:        install_pkg "$(apt_pkg_for_cmd iptables)" || {
+144:# раз: python3 -m venv .venv && .venv/bin/pip install 'python-telegram-bot>=21,<22'
+573:    skp "shellcheck не установлен (brew install shellcheck / apt install shellcheck)"
+91:I18N[install_pro_desc1]="nginx + SSL + HTML template + telemt."
+113:I18N[install_arch_desc2]="nginx serves the site on internal port %s"
+174:I18N[bot_install_python]="Installing Python3..."
+586:I18N[usr_qr_installing]="Installing qrencode for the QR code…"
+587:I18N[usr_qr_missing]="QR unavailable: qrencode is not installed (apt-get install -y qrencode)"
+127:    DEBIAN_FRONTEND=noninteractive apt-get -y -o DPkg::Lock::Timeout=600 update >/dev/null 2>&1 || true
+696:    'grep -qx "ExecStart=/bin/bash $GOAMNEZIA_DIR/install.sh --isolation-watch" "$unit" && grep -qx "After=docker.service" "$unit" && grep -qx "PartOf=docker.service" "$unit" && grep -qx "WantedBy=multi-user.target docker.service" "$unit" && grep -qx "Restart=on-failure" "$unit" && grep -qx "Type=simple" "$unit"' \
+192:check "profile-install awg3 (3.1): rc=0, line=3.1" '[ "$rc" = 0 ] && [ "$(jq -r .line <<<"$out")" = 3.1 ]' "$(errs)"
+244:check "profile-install awg1 (пресет router): rc=0, line=1.0" '[ "$rc" = 0 ] && [ "$(jq -r .line <<<"$out")" = 1.0 ]' "$(errs)"
+844:    '[ "$rc" = 0 ] && [ -z "$(ga_config_get .profiles.awg3.installed_at)" ] && [ "$(jq -r "[.users[]|.peers.awg3]|map(select(.!=null))|length" "$USERS_FILE")" = 0 ] && [ ! -d "$STATE_DIR/amnezia-awg3" ]' "$(errs)"
+1489:apt-get rc=100 update -qq -o DPkg::Lock::Timeout=120
+1490:apt-get rc=100 install --no-remove -y -qq -o DPkg::Lock::Timeout=120 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold jq
+1491:apt-get rc=100 update -qq -o DPkg::Lock::Timeout=120
+1492:apt-get rc=100 install --no-remove -y -qq -o DPkg::Lock::Timeout=120 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold jq
+1497:    check "apt не отработал, mktemp тоже: deps_install_missing честно отказывает" '[ "$rc" = 1 ]' "rc=$rc"
+1498:    check "mktemp отказал, apt update → install → update → install вызваны и отказали" \
+2588:        '! nc25_src _wipe_everything "$ROOT/install.sh" | grep -qF "docker inspect \"\$c\"" && nc25_src _wipe_everything "$ROOT/install.sh" | grep -q docker_container_gone && nc25_src docker_rm "$ROOT/lib/docker.sh" | grep -q docker_container_gone'
+2643:section "apt_install: свежий сервер без списков пакетов (живой прогон владельца 28.09)"
+2644:# Подставной apt-get: install не находит пакет, пока не было update, — как на только что созданном сервере.
+2659:apt_rc=0; PATH="$apt_stub_dir:$PATH" apt_install docker.io containerd >/dev/null 2>&1 || apt_rc=$?
+2661:    '[ "$apt_rc" = 0 ] && [ "$(tr "\n" " " <"$APT_STUB_LOG")" = "install update install " ]' "rc=$apt_rc; $(tr '\n' ' ' <"$APT_STUB_LOG")"
+2663:apt_rc=0; apt_err=$(APT_STUB_ALWAYS_FAIL=1 PATH="$apt_stub_dir:$PATH" apt_install docker.io 2>&1 >/dev/null) || apt_rc=$?
+2665:    '[ "$apt_rc" != 0 ] && grep -q "Unable to locate package" <<<"$apt_err" && [ "$(grep -c install "$APT_STUB_LOG")" = 2 ]' "rc=$apt_rc"
+1077:     | grep -qE 'install-cert|--reloadcmd|certbot (certonly|--expand)|renewal/.*\.conf'; then
+10:#   • по ЯВНОМУ вызову доустанавливает apt-пакеты (deps_install_missing).
+26:#   deps_install_missing --yes core docker
+560:        log_dim "DRY: apt-get update && apt-get install --no-remove $pkgs"
+602:    if ! DEBIAN_FRONTEND=noninteractive apt-get update -qq -o DPkg::Lock::Timeout=120 >"$err" 2>&1 </dev/null; then
+606:    if ! DEBIAN_FRONTEND=noninteractive apt-get install --no-remove -y -qq -o DPkg::Lock::Timeout=120 $dpkg_opts $pkgs \
+609:        DEBIAN_FRONTEND=noninteractive apt-get update -qq -o DPkg::Lock::Timeout=120 >/dev/null 2>&1 </dev/null || true
+611:        if ! DEBIAN_FRONTEND=noninteractive apt-get install --no-remove -y -qq -o DPkg::Lock::Timeout=120 $dpkg_opts $pkgs \
+11:type install_nginx >/dev/null 2>&1 || source "$SHARED443_LIB_DIR/website.sh"
+45:            apt_update >/dev/null 2>&1 || true
+46:            apt_install libnginx-mod-stream || return 1
+49:            install_pkg nginx-mod-stream || true
+227:    install_nginx || return 1
+353:export -f shared443_detect_nginx_stream shared443_install_stream_module shared443_ensure_nginx_include
+220:    '[ -z "$(jq -r ".profiles.awg3.installed_at // empty" "$CFG")" ] && [ ! -f "$TMRDIR/goamnezia-watch.timer" ]' "$(jq -c .profiles.awg3 "$CFG")"
+226:check "мост отметил установку состоявшейся (installed=true)" '[ "$(jq -r .installed "$CFG")" = true ]' "installed=$(jq -r .installed "$CFG")"
+794:# «DRY: apt-get install -y nginx» — только когда nginx у машины нет (HOST_NGINX); есть — ставить нечего.
+796:    '{ if [ "$HOST_NGINX" = 1 ]; then ! grep -q "DRY: apt-get install -y nginx" "$ERR"; else grep -q "DRY: apt-get install -y nginx" "$ERR"; fi; } && grep -q -- "DRY: certbot certonly .* -d example.com" "$ERR" && grep -q "DRY: nginx -t" "$ERR" && grep -q "DRY: systemctl reload nginx" "$ERR" && grep -q "goamnezia-cert-renew.timer" "$ERR"' "$(grep DRY "$ERR" | head -6)"
+1763:check "UP-4 профили есть, отметки установки не было — поставлена" '[ "$(jq -r .installed "$CFG")" = true ]' "$(jq -c "{installed}" "$CFG")"
+36:apt_install() {
+38:    info "trying apt repo install"
+51:    apt-get update -y >/dev/null 2>&1 || true
+52:    if timeout 180 apt-get install -y cloudflared; then
+53:        # apt installs to /usr/bin/cloudflared; symlink expected location.
+76:if apt_install; then
+86:warn "cloudflared install FAILED via both apt and GitHub. Lite mode tunnel will be unavailable until you install cloudflared manually. This is non-fatal — Phase A install continues."
+210:    apt-get update -qq >/dev/null 2>&1
+211:    apt-get install -y curl gnupg ca-certificates apt-transport-https >/dev/null 2>&1
+229:    apt-get update -qq >/dev/null 2>&1
+230:    apt-get install -y cloudflare-warp >/dev/null 2>&1
+339:        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o DPkg::Lock::Timeout=120 wireguard-tools >/dev/null 2>&1 \
+340:          || { apt-get update -qq >/dev/null 2>&1; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o DPkg::Lock::Timeout=120 wireguard-tools >/dev/null 2>&1; } \
+251:        apt) apt_install "$pkg" ;;
+258:# ── apt lock wait + install ─────────────────────────────────────────────────
+260:# → любой apt-get install падает с "Could not get lock /var/lib/dpkg/lock-frontend".
+263:# "apt-get install ...".
+288:# apt_install <pkg> [pkg2 ...] — ждёт lock + ставит пакеты + показывает ошибку
+289:apt_install() {
+295:    if ! apt-get $opts install -y -qq "$@" 2>"$err_file"; then
+296:        log_error "apt-get install failed: $*"
+305:# apt_update — тихий update с ожиданием лока
+306:apt_update() {
+309:    apt-get -o DPkg::Lock::Timeout=120 update -qq 2>/dev/null || true
+331:# Pro-режим доустанавливает nginx/certbot через install_nginx/install_certbot
+412:            apt_update
+413:            apt_install "${uniq_pkgs[@]}" || true
+425:        apt_install vim-common || true
+455:# main() чтобы не дёргать apt-get update при каждом запуске меню.
+56:# the 180 s apt timeout expired quietly and the installer died with
+63:            echo "install_phase_a.sh: WARN: apt lock still held after ${timeout}s — package install may fail" >&2
+77:apt-get -o DPkg::Lock::Timeout=300 update -qq >/dev/null 2>&1 || true
+78:apt-get -o DPkg::Lock::Timeout=300 install -y -qq python3-venv python3-pip >/dev/null 2>&1 || \
+79:    echo "install_phase_a.sh: WARN: apt-get install python3-venv python3-pip failed (see apt lock / repo state)" >&2
+113:echo "install_phase_a.sh: venv python = ${GOVLESS_PYBIN} ($(${GOVLESS_PYBIN} -V 2>&1))"
+120:    apt-get -o DPkg::Lock::Timeout=300 install -y -qq "python${_pyver_tag}-venv" >/dev/null 2>&1 || \
+121:        echo "install_phase_a.sh: WARN: apt-get install python${_pyver_tag}-venv failed" >&2
+128:        apt-get -o DPkg::Lock::Timeout=300 install -y -qq "python${_pyver_tag}-venv" python3-venv >/dev/null 2>&1 || true
+129:        "$GOVLESS_PYBIN" -m venv /opt/govless/venv || { echo "install_phase_a.sh: FATAL: cannot create venv — install python${_pyver_tag}-venv and re-run" >&2; exit 1; }
+274:        echo "install_phase_a.sh: WARN: goVLESS nginx site not found; WebApp not wired" >&2
+280:        echo "install_phase_a.sh: WARN: nginx -t failed; review ${SITE}" >&2
+5:install_nginx() {
+12:        apt) apt_update && apt_install nginx || return 1 ;;
+13:        dnf) dnf install -y -q nginx || return 1 ;;
+14:        yum) yum install -y -q nginx || return 1 ;;
+20:install_certbot() {
+27:        apt) apt_install certbot python3-certbot-nginx || return 1 ;;
+28:        dnf) dnf install -y -q certbot python3-certbot-nginx || return 1 ;;
+29:        yum) yum install -y -q certbot python3-certbot-nginx || return 1 ;;
+500:    run_with_spinner "Установка nginx" install_nginx || return 1
+503:    run_with_spinner "Установка certbot" install_certbot || return 1
+215:        log_success "$(tf timers_installed "$(jq -r 'join(", ")' <<<"$changed")")"
+523:    '[ "$(cfgv .installed)" = true ] && [ "$(cfgv .mode)" = pro ] && [ "$(jq ".users | length" "$GOAMNEZIA_DIR/users.json")" = 2 ] && [ "$(cfgv .panel.password_pending)" = false ]' "$(cfgv .panel)"
+71:            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq qrencode >/dev/null 2>&1 || true
+902:        apt) apt_install "$pkg" ;;
+911:# после загрузки → любой apt-get install падает с «Could not get lock».
+938:# apt_install <pkg> [pkg2 …] — ждёт lock, ставит пакеты; не вышло — обновляет списки пакетов и пробует
+943:apt_install() {
+949:    if ! apt-get -o DPkg::Lock::Timeout=120 install -y -qq "${dpkg_opts[@]}" "$@" >"$err_file" 2>&1 </dev/null; then
+951:        apt-get -o DPkg::Lock::Timeout=120 update -qq >/dev/null 2>&1 </dev/null || true
+952:        if ! apt-get -o DPkg::Lock::Timeout=120 install -y -qq "${dpkg_opts[@]}" "$@" >"$err_file" 2>&1 </dev/null; then
+953:            ga_set_error apt_install_failed
+954:            log_error "$(tf apt_install_failed "$*")"
+964:apt_update() {
+967:    apt-get -o DPkg::Lock::Timeout=120 update -qq 2>/dev/null || true
+998:# Дороже неё только apt-get update, а он на каждом запуске меню недопустим.
+397:        install_nginx || return 1
+398:        install_certbot || return 1
+544:        ga_capture result upstream_update awg2 >/dev/null 2>&1; status=$?
+72:        apt-get update -qq && apt-get install -y -qq "$cmd" >/dev/null 2>&1
+12:install_nginx() {
+19:        apt) apt_update && apt_install nginx || return 1 ;;
+20:        dnf) dnf install -y -q nginx || return 1 ;;
+21:        yum) yum install -y -q nginx || return 1 ;;
+27:install_certbot() {
+34:        apt) apt_install certbot python3-certbot-nginx || return 1 ;;
+35:        dnf) dnf install -y -q certbot python3-certbot-nginx || return 1 ;;
+36:        yum) yum install -y -q certbot python3-certbot-nginx || return 1 ;;
+279:_install_certbot_deploy_hook() {
+298:    _install_certbot_deploy_hook
+481:    run_with_spinner "Installing nginx" install_nginx || return 1
+484:    run_with_spinner "Installing certbot" install_certbot || return 1
+535:    run_with_spinner "Installing nginx" install_nginx || return 1
+177:echo "людей: $(bash /opt/goamnezia/install.sh --action=user-list --json 2>/dev/null | tail -n1 | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("users") or []))')"
+325:# Обновить индекс ТОЛЬКО нашего списка. Полный apt update на чужой
+327:dnsdist_apt_update_own() {
+328:    apt_q update \
+401:    if ! run_with_progress "$(t eng_dnsdist_apt_installing)" \
+402:            apt_q install --no-install-recommends dnsdist; then
+486:        if dnsdist_apt_update_own; then
+501:    # на «чистой» машине, где apt update ещё ни разу не запускали. Падение
+503:    run_with_progress "$(t eng_dnsdist_apt_updating)" apt_q update \
+504:        || log_warning "$(t eng_dnsdist_apt_update_partial)"
+506:    if ! run_with_progress "$(t eng_dnsdist_apt_installing)" \
+507:            apt_q install --no-install-recommends dnsdist; then
+508:        log_error "$(t eng_dnsdist_apt_install_failed)"
+161:    | GOAMNEZIA_ACTION_BIN=/opt/goamnezia/install.sh GOAMNEZIA_ACTIONS_JSON=/opt/goamnezia/lib/actions.json timeout 180 python3 "$MCP" 2>"$ERRF")
+306:# установка падала с "APT lock timeout (120s)" → "apt-get update failed".
+334:apt_update() {
+337:    if apt-get -o DPkg::Lock::Timeout=300 update -qq 2>/dev/null; then
+344:    apt-get -o DPkg::Lock::Timeout=300 update -o APT::Update::Error-Mode=any -qq 2>/dev/null || true
+346:    if apt-cache policy 2>/dev/null | grep -qE "ubuntu|noble|jammy|debian|/(updates|security)"; then
+353:apt_install() {
+359:    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -qq "$@" >/dev/null 2>&1 && return 0
+364:    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -qq \
+383:        apt_update || { log_error "$(t apt_update_failed)"; return 1; }
+384:        apt_install "${missing[@]}" || {
+418:    _gv_preflight_apt() { apt_update && apt_install "$@"; }
+270:            install_nginx          || return 1
+271:            install_certbot        || return 1
+82:    timeout 180 apt-get update -qq >/dev/null 2>&1 && timeout 180 apt-get install -y -qq git >/dev/null 2>&1
+656:            ga_dry_echo "apt-get install -y nginx"
+659:            deps_install_missing --yes web || { ga_err nginx_install_failed "$(t website_err_nginx_install)"; return 1; }
+661:            apt_install nginx || { ga_err nginx_install_failed "$(t website_err_nginx_install)"; return 1; }
+664:            ga_err nginx_install_failed "$(t website_err_nginx_install)"
+689:        ga_dry_echo "apt-get install -y certbot"
+693:        deps_install_missing --yes tls || { ga_err certbot_install_failed "$(t website_err_certbot_install)"; return 1; }
+695:        apt_install certbot || { ga_err certbot_install_failed "$(t website_err_certbot_install)"; return 1; }
+697:    command -v certbot >/dev/null 2>&1 || { ga_err certbot_install_failed "$(t website_err_certbot_install)"; return 1; }
+2156:            run_with_progress "$(t qr_installing)" apt_q install qrencode || true
+10:# install.sh --action=user-key; адрес клиента — заголовок X-Real-IP (с петли служба ему верит, как за nginx).
+269:log "--- P4: install_nginx ---"
+270:if install_nginx; then
+277:log "--- P5: install_certbot ---"
+278:if install_certbot; then
+166:apt_install()     { log_info "stub apt_install: $*"; return 0; }
+19:certs_install_certbot() {
+30:    run_with_progress "$(t issue_certbot_updating)" apt_q update || true
+32:            apt_q install --no-install-recommends certbot; then
+320:    certs_install_certbot || return 1
+1640:    # socat is required for acme.sh standalone HTTP-01. Use apt_install (which
+1646:        apt_install socat || { log_dim "$(t xui_socat_missing)"; return 1; }
+55:I18N[apt_lock_waiting]="System is installing updates (%s) — waiting for apt to free up…"
+59:I18N[apt_lock_hint]="The server is busy with Ubuntu auto-updates. Wait 5-10 minutes and run the installer again (or raise the limit: APT_LOCK_TIMEOUT=1800)."
+150:I18N[install_pro_desc1]="nginx + Let's Encrypt + 3X-UI and a site from a catalog of 30,000+ ready templates."
+778:I18N[site_nginx_installing]="Installing nginx..."
+780:I18N[site_certbot_installing]="Installing certbot..."
+886:I18N[apt_update_failed]="apt-get update failed"
+739:    if ! ga_capture res amnezia_core_update "$profile" "$ref" "$tag" "$digest" "$start_source"; then
+834:    if ! ga_capture res amnezia_core_update "$profile" "$ref" "$tag" "$digest" "$start_source"; then
+913:    if ! ga_capture res amnezia_core_update "$profile" "$ref" "$tag" "$digest"; then

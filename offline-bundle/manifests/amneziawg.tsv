@@ -1,0 +1,7 @@
+component	version	source	path	sha256	status
+amneziawg	3.1	kaskad-pro-local	VERSIONS.txt	e278a81841dfbea3071c9be8ca098c59fb73972bb287fdf768bed74071ab8ac6	VERIFIED_LOCAL
+amneziawg	3.1	kaskad-pro-local	amneziawg-go-linux-amd64	75975c2965f158700d465736683ee2548cf0aa19a65040923e9f333b207e8de6	VERIFIED_LOCAL
+amneziawg	3.1	kaskad-pro-local	amneziawg-go-linux-arm64	f325bd17eda77d11e6413981534010d3c3f49a23ad416d5dd63076c251a2a3c2	VERIFIED_LOCAL
+amneziawg	3.1	kaskad-pro-local	awg-linux-amd64	23d29323258166183eeeb288c1f9f08b879f3707e54591b1bfb2402413f6d8d8	VERIFIED_LOCAL
+amneziawg	3.1	kaskad-pro-local	awg-linux-arm64	8c3ce6b8f35711b98adb326009b769a76794028ca47bf3d7ecf4f23ad521f0cd	VERIFIED_LOCAL
+amneziawg	3.1	kaskad-pro-local	awg-quick	f4bb0f5d63665ade87f0cb9f2185c43515cff09868637eb311f98f65a318722c	VERIFIED_LOCAL

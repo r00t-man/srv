@@ -1,0 +1,4 @@
+component=goamnezia_pro
+source=local-checkout
+status=INCOMPLETE
+reason=dependency-closure-and-current-private-assets-not-yet-verified

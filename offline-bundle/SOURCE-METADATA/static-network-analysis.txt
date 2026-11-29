@@ -1,0 +1,269 @@
+[local installer controls]
+23:# Локальное дерево вместо GitHub: GOINST_SRC_<id>=/путь, где id — один из
+24:# govless gotelegram godns gokaskad gowarp. Ветка: GOINST_REF_<id>.
+1617:    if [ -n "${GOINST_NO_NET:-}" ]; then TOKEN_STATUS="ok"; return 0; fi
+1779:    local v="GOINST_SRC_$1"
+1883:    local v="GOINST_REF_$1"
+1919:    src="GOINST_SRC_${id}"
+1963:    # ГРАБЛИ: `local src="GOINST_SRC_$1" local_src="${!src:-}"` одной строкой
+1970:    src="GOINST_SRC_$1"
+2305:    [ -z "${GOINST_NO_NET:-}" ] || { _ver_mark_ok "${ids[@]}"; return 0; }
+2374:    [ -z "${GOINST_NO_NET:-}" ] || return 0
+2446:    [ -z "${GOINST_NO_NET:-}" ] || return 0
+2619:    [ -z "${GOINST_NO_NET:-}" ] || return 1
+2668:    [ -n "${GOINST_NO_SELF_INSTALL:-}" ] && return 0
+3491:    [ -n "${GOINST_NO_NET:-}" ] && [ -z "$force" ] && return 0
+3681:  $(bi "Окружение" "Environment"): GH_TOKEN, GOINST_SRC_<id>, GOINST_REF_<id>, GOINST_REPO_<id>, GOWARP_KEY, GOINST_LANG=ru|en,
+3701:    if [ -z "$TOKEN" ] && [ -z "${GOINST_NO_NET:-}" ]; then
+5584:    # Без сети (GOINST_NO_NET) не опрашиваем и по таймеру меню: с подставным
+5586:    [ -z "${GOINST_NO_NET:-}" ] || return 1
+5966:    elif [ -n "${GOINST_NO_NET:-}" ]; then ui_root menu
+[network and package references in installers]
+8:# Usage: curl -sL https://is.gd/govless | sudo bash
+12:# would otherwise block on "Username for 'https://github.com:'").
+23:apt-get update -qq >/dev/null 2>&1 || true; apt-get install -y -qq git curl >/dev/null 2>&1 || true
+28:REPO_URL="${GOVLESS_REPO:-https://github.com/anten-ka/goVLESS.git}"
+31:if [ -n "${GH_TOKEN:-}" ] && [[ "$REPO_URL" == https://github.com/* ]] && [[ "$REPO_URL" != *"@"* ]]; then
+20:# GOTELEGRAM_PAT, GITHUB_PAT, GOINST_TOKEN). В аргументы curl ключ не
+297:    u="${u%.git}"; u="${u#*://}"; u="${u#*@}"; u="${u/github.com:/github.com/}"
+298:    u="${u#github.com/}"
+550:        gh_get "https://api.github.com/repos/${repo}/branches?per_page=100" "$cfg" "$tmp" || rc=$?
+617:    [ -n "${GOINST_TEST:-}" ] || command -v apt-get >/dev/null 2>&1 || die "$(bi "Нет apt-get — установщики продуктов на нём построены." "apt-get is missing — the product installers depend on it.")"
+908:                echo "tcp|80|soft|$(bi "nginx-заглушка и acme.sh для сертификата панели" "nginx stub and acme.sh for the panel certificate")"
+1321:               && ! ls -d "${GOINST_LE_ROOT:-/etc/letsencrypt}"/live/*/ >/dev/null 2>&1; then
+1437:# закрепляется в конфиге curl (resolve) до конца запуска. Только при живом
+1446:    for h in api.github.com raw.githubusercontent.com; do
+1455:# Строки конфига curl для GitHub: ожидание и закреплённые адреса. В группе
+1462:# Код выхода curl без ответа GitHub → причина словами.
+1466:        6)  bi "сервер не узнаёт адрес api.github.com: не работает DNS (/etc/resolv.conf)" "the server cannot resolve api.github.com: DNS is broken (/etc/resolv.conf)" ;;
+1471:        *)  bi "ошибка curl ${1}" "curl error ${1}" ;;
+1480:gh_retry_note() {  # gh_retry_note <код curl> <попытка> <пауза>
+1513:# gh_curl <аргументы curl…> — curl к GitHub с повторами. Печатает вывод
+1516:gh_curl() {
+1522:        # Сообщения самого curl — в никуда: причину мы говорим словами сами.
+1523:        out=$(curl "$@" 2>/dev/null); rc=$?
+1586:    # Код ответа берём из -w, а не из кода выхода: с опцией fail curl
+1590:    code=$(gh_curl --config "$cfg" -D "$hdr" -o /dev/null -w '%{http_code}' ${cond[@]+"${cond[@]}"} \
+1592:           "https://api.github.com/repos/${repo}"); rc=$?
+1601:    # Ответа не было — к коду добавляем код выхода curl: по нему причина.
+1618:    command -v curl >/dev/null 2>&1 || { TOKEN_STATUS="ok"; return 0; }
+1814:    if gh_get "https://api.github.com/repos/${repo}/commits/${ref}" "$cfg" "$tmp" "application/vnd.github.sha"; then
+1824:# Ключ — в конфиг-файле curl с режимом 0600, не в argv.
+1834:    cfg=$(mktemp "${TMPDIR:-/tmp}/goinst-curl.XXXXXX") || return 1
+1844:        url="https://raw.githubusercontent.com/${repo}/${sha}/${path}"
+1846:        url="https://raw.githubusercontent.com/${repo}/${ref}/${path}"
+1849:    gh_curl --config "$cfg" -o "$dest" "$url" >/dev/null; rc=$?
+1855:            err "$(bi "Не скачалось: ${repo}@${ref}/${path}. GitHub не ответил ни на одну из ${GH_TRIES} попыток. Причина: $(gh_net_reason "$rc") (код curl ${rc}). Ключ тут ни при чём." "Download failed: ${repo}@${ref}/${path}. GitHub answered none of ${GH_TRIES} attempts. Cause: $(gh_net_reason "$rc") (curl code ${rc}). The key is not at fault.")"
+1902:# stdin: при `curl | bash` он занят самим скриптом — перецепляем на терминал.
+2035:        # install.sh goDNS тянет tarball через api.github.com; ключ — GH_TOKEN.
+2124:    key="${url#https://api.github.com/}"; key="${key//[^A-Za-z0-9._-]/_}"
+2132:    code=$(gh_curl --config "$cfg" --max-time "${GOINST_VER_TIMEOUT:-$GH_MT}" ${extra[@]+"${extra[@]}"} \
+2140:            # На 304 тела нет, и curl файла не создаёт.
+2212:        url="https://raw.githubusercontent.com/${repo}/${at}/${path}"
+2213:        gh_curl --config "$cfg" --max-time "${GOINST_VER_TIMEOUT:-$GH_MT}" -o "$tmp" "$url" >/dev/null 2>&1 || continue
+2287:# Опрос «удался» не тогда, когда curl вернул 0, а тогда, когда на руках есть
+2307:    command -v curl >/dev/null 2>&1 || { _ver_mark_ok "${ids[@]}"; return 0; }
+2320:    cfg=$(mktemp "${TMPDIR:-/tmp}/goinst-vercurl.XXXXXX") || return 0
+2353:    # после того, как все дочерние curl закончили им пользоваться.
+2376:    command -v curl >/dev/null 2>&1 || return 0
+2382:    cfg=$(mktemp "${TMPDIR:-/tmp}/goinst-vercurl.XXXXXX") || return 0
+2448:    command -v curl >/dev/null 2>&1 || return 0
+2466:                gh_get "https://api.github.com/repos/${GOINST_SELF_REPO}/branches?per_page=100" "$cfg" "$tmpb" || rc=$?
+2485:            elif gh_curl --config "$cfg" --max-time "${GOINST_VER_TIMEOUT:-$GH_MT}" -o "$tmp" \
+2486:                 "https://raw.githubusercontent.com/${GOINST_SELF_REPO}/${at}/go-installer.sh" >/dev/null 2>&1; then
+2621:    command -v curl >/dev/null 2>&1 || return 1
+2629:    gh_get "https://api.github.com/repos/${GOINST_SELF_REPO}/contents/${DIGEST_PATH}?ref=${DIGEST_REF}" \
+2665:# Чтобы после первого запуска была команда go-installer. При `bash <(curl…)`
+2794:# Стрелочный экран годится не всегда: под `curl | bash` stdin занят, в
+3387:# рвётся по таймауту: curl (28), то при опросе версий, то при скачивании
+3391:NET_TARGET="${GOINST_NET_TARGET:-api.github.com}"
+5121:            ut "Проверьте сеть сервера: curl -I https://api.github.com" "Check the server network: curl -I https://api.github.com"; L+=("$UI_TX")
+5344:    local r="${GOINST_FS_ROOT:-}" le="${GOINST_LE_ROOT:-/etc/letsencrypt}" id d f hint seen=" " name msg short
+5371:            goamnezia)  grep -q '"cert"[[:space:]]*:[[:space:]]*"letsencrypt"' "$f" 2>/dev/null || d=""; ut "goamnezia: Сертификат" "goamnezia: Certificate"; hint="$UI_TX" ;;
+5379:    # Панель goVLESS pro в Lite: IP-сертификат acme.sh живёт около 6 дней,
+5384:            d=$(basename "$f" .crt); _cert_one "$d" "$f" "acme.sh --list" 2
+6359:    # GOINST_TEST=1 — тесты: без root, без ss (фикстура), без установки curl.
+6363:    command -v curl >/dev/null 2>&1 || {
+6364:        say "$(bi "Ставлю curl…" "Installing curl…")"
+6365:        DEBIAN_FRONTEND=noninteractive apt-get -y -o DPkg::Lock::Timeout=600 update >/dev/null 2>&1 || true
+6366:        DEBIAN_FRONTEND=noninteractive apt-get -y -o DPkg::Lock::Timeout=600 install --no-install-recommends curl ca-certificates >/dev/null 2>&1 \
+6367:            || die "$(bi "Не удалось поставить curl." "Could not install curl.")"
+253:#   • запуск через bash <(curl ...) (когда $0 = /dev/fd/N) больше не может
+525:    echo -e "\n  ${CYAN}Использование:${NC}\n  ${WHITE}bash <(curl -sL ...) ${GREEN}ВАШ_КЛЮЧ${NC}"
+797:CF_API_BASE="https://api.cloudflareclient.com/v0a1922"
+818:    resp=$(curl -s --max-time 8 "${CF_API_BASE}/reg/${dev}/account" \
+915:    body=$(curl -s --max-time 5 \
+921:# Проверяет AWG контейнер через docker exec + curl через warp интерфейс
+926:    # curl --interface warp заставляет идти через WG интерфейс
+929:        curl -4 -s --connect-timeout 15 --max-time 20 --interface warp https://1.1.1.1/cdn-cgi/trace 2>/dev/null
+1463:    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 -X DELETE "${CF_API_BASE}/reg/${dev}" \
+1973:    for cmd in jq curl; do
+1976:            apt-get update -y > /dev/null 2>&1
+1977:            apt-get install -y jq curl > /dev/null 2>&1
+1984:    MY_IP=$(curl -s4 --max-time 5 ifconfig.me 2>/dev/null || echo "N/A")
+2034:    curl -s4 --max-time 5 --proxy socks5h://127.0.0.1:${SOCKS_PORT} ifconfig.me 2>/dev/null || echo "N/A"
+2053:    curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg 2>/dev/null \
+2067:        if curl -fsSL --max-time 5 "https://pkg.cloudflareclient.com/dists/${tested}/Release" >/dev/null 2>&1; then
+2080:    echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ ${codename} main" \
+2086:    apt-get update -y > /dev/null 2>&1
+2089:    apt-get install -y cloudflare-warp > /dev/null 2>"$install_err"
+2325:    echo -e "  ${GREEN}curl -s --proxy socks5h://127.0.0.1:${SOCKS_PORT} ifconfig.me${NC}"
+2338:    apt-get purge -y cloudflare-warp > /dev/null 2>&1; apt-get autoremove -y > /dev/null 2>&1; echo -e "  ${GREEN}✓${NC}  Пакет удалён (purge)"
+2449:            "curl -4 -s --interface warp --connect-timeout 3 --max-time 5 https://ifconfig.me 2>/dev/null || true" | tr -d '\r\n')
+2491:    if ! curl -fsSL --max-time 120 -o "$tmp" \
+2492:        "https://github.com/ViRb3/wgcf/releases/download/v${WGCF_VERSION}/wgcf_${WGCF_VERSION}_linux_${wa}"; then
+3719:    curl -s --connect-timeout 10 --max-time 20 -X POST "https://api.telegram.org/bot${BOT_TOKEN}/$1" \
+4427:        response=$(curl -s --max-time 35 \
+4428:            "https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?offset=${offset}&timeout=30" 2>/dev/null)
+4523:    flush_resp=$(curl -s --connect-timeout 10 --max-time 20 "https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?offset=-1&limit=1")
+4526:        curl -s --connect-timeout 10 --max-time 20 "https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?offset=$((last_uid + 1))&limit=1" >/dev/null 2>&1
+4534:        local resp; resp=$(curl -s --max-time 5 "https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?limit=5")
+4893:                ip=$(docker exec "$c" sh -c "curl -s -4 --interface warp --max-time 4 https://ifconfig.me 2>/dev/null" 2>/dev/null | tr -d '\r\n')
+4939:        *)         upgrade_msg="НЕ обновлена: запускайте скрипт из файла, не через bash <(curl …)"
+5168:    code=$(curl -s -o /dev/null -w '%{http_code}' --connect-timeout 4 --max-time 6 https://api.cloudflareclient.com/ 2>/dev/null)
+5375:    body=$(curl -4 -s --connect-timeout 4 --max-time 6 --interface warp -w '\n%{time_connect}' https://1.1.1.1/cdn-cgi/trace 2>/dev/null)
+5:# raw.githubusercontent.com отдаёт 404, поэтому исходники тянутся через
+6:# api.github.com/…/tarball, а токен берётся из окружения.
+35:# Свою маленькую таблицу держим прямо тут: файл запускают через curl, и
+116:command -v curl    >/dev/null 2>&1 || need_pkgs+=(curl)
+127:    DEBIAN_FRONTEND=noninteractive apt-get -y -o DPkg::Lock::Timeout=600 update >/dev/null 2>&1 || true
+128:    DEBIAN_FRONTEND=noninteractive apt-get -y -o DPkg::Lock::Timeout=600 \
+134:# GH_TOKEN читается из окружения (приватный репозиторий). В аргументы curl
+136:TARBALL="https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/tarball/${REPO_REF}"
+140:CURL_CFG="${TMP}/curl.cfg"
+194:if ! curl --config "$CURL_CFG" -o "${TMP}/src.tar.gz" "$TARBALL"; then
+7:#   curl -sL URL/install.sh | sudo bash
+112:        if curl -sk --max-time 3 "https://${domain}/" -o /dev/null 2>/dev/null; then
+2042:    [ -f "/etc/letsencrypt/live/${domain}/fullchain.pem" ] || { echo "need_cert"; return 0; }
+2183:        body=$(curl -s --max-time 5 -H "Host: ${domain}" -H "X-Forwarded-For: 203.0.113.5" \
+2735:        if command -v apt-get &>/dev/null; then
+2798:            if command -v apt-get &>/dev/null; then
+3829:        # без шумного apt-get update если всё уже на месте.
+3846:    # bootstrap (exec bash) / curl|bash: stdin может быть не tty -> перецепляем на
+3905:        # curl/systemctl/openssl в show_main_menu).
+7:    [ $# -gt 0 ] && exec "${BASH:-bash}" "$k3_g_f" "$@" < /dev/null; rm -rf "$k3_g_dir"; printf "%s\n" "goKaskad K-3: при «curl … | bash» нет терминала для ответов. Запустите так:" "goKaskad K-3: «curl … | bash» has no terminal for answers. Run it like this:" "  bash <(curl -fsSL https://raw.githubusercontent.com/anten-ka/kaskad-pro/<branch>/install.sh)" "  curl -fsSL …/install.sh -o install.sh && bash install.sh" >&2; exit 1
+42:# cli_update.file_version и старые версии). Запуск не из файла: bash <(curl …) читает скрипт из канала /dev/fd/N,
+43:# curl … | bash — из stdin; такой скрипт bash читает по байту, и после команды K3_G остаток файла ещё в канале.
+46:# и перезапускается с копии: дальше всё как при запуске файлом. curl … | bash — с терминала (/dev/tty; нет —
+1175:M_ru_GW_AWG_DLFAIL2='Проверьте ключ GitHub (меню 8 → 6 или панель «Настройки → Ключ GitHub») и доступ к github.com.'
+1354:M_en_GW_AWG_DLFAIL2='Check the GitHub key (menu 8 → 6 or the panel “Settings → GitHub key”) and access to github.com.'
+4355:M_ru_SITET_R_TPL_NET_DO='Проверьте сеть сервера (доступ к github.com) и повторите.'
+4486:M_en_SITET_R_TPL_NET_DO='Check the server’s network (access to github.com) and try again.'
+4574:M_ru_UNINST_K_SYS='Пакеты системы (iptables, nftables, jq, curl, qrencode), ваши VPN и прокси'
+4636:M_en_UNINST_K_SYS='System packages (iptables, nftables, jq, curl, qrencode), your VPNs, proxies'
+4817:# Ключ GitHub, с которым человек скачал install.sh (README: export GH_TOKEN=…; curl … && ./install.sh), запомнить
+4940:    local url="https://raw.githubusercontent.com/${K3_REPO}/$1/install.sh" tk cfg head rc v
+4947:            head=$(curl -fsSL -r 0-16383 --connect-timeout 5 --max-time 10 --proto-redir =https --config "$cfg" "$url" 2>/dev/null); rc=$?
+4950:            head=$(curl -fsSL -r 0-16383 --connect-timeout 5 --max-time 10 --proto-redir =https "$url" 2>/dev/null); rc=$?
+5161:    curl -s --max-time 5 "http://ip-api.com/json/${ip}?fields=status,country,regionName,city,isp,org" 2>/dev/null
+5322:    [ -n "$MY_IP" ] || MY_IP=$(curl -s4 --max-time 5 ifconfig.me 2>/dev/null || echo "N/A")
+5396:    raw=$(curl -so /dev/null -w '%{time_connect}' --max-time "$tout" --connect-timeout "$tout" "http://${ip}:${port}/" 2>/dev/null)
+5643:# Бесплатный Kaskad (github.com/anten-ka/kaskad) ставит те же правила, что и
+5748:    [ -n "$sitedom" ] && [ -d "${KASKAD_ROOT:-}/etc/letsencrypt/live/$sitedom" ] && lekept=1
+5775:    [ -n "$lekept" ] && echo -e "  ${GREEN}•${NC} $(tf UNINST_K_LE "${WHITE}/etc/letsencrypt${NC}")"
+5989:    local url="https://raw.githubusercontent.com/${K3_REPO}/$1/install.sh" out="$2" hdr="$4" tok
+5996:            curl -fsSL --connect-timeout 15 --max-time 180 --proto-redir =https --config "$hdr" "$url" -o "$out" 2>/dev/null
+5998:            curl -fsSL --connect-timeout 15 --max-time 180 --proto-redir =https "$url" -o "$out" 2>/dev/null
+6294:    local url="https://raw.githubusercontent.com/${K3_REPO}/$1/install.sh" out="$2" hdr="$4" tok
+6301:            curl -fsS --connect-timeout 15 --max-time 60 -r "0-$((K3_UPDATE_PEEK_BYTES - 1))" --proto-redir =https --config "$hdr" "$url" 2>/dev/null \
+6305:            curl -fsS --connect-timeout 15 --max-time 60 -r "0-$((K3_UPDATE_PEEK_BYTES - 1))" --proto-redir =https "$url" 2>/dev/null \
+6693:# curl через stdin (-K -), а не аргументами: argv любого процесса виден всем пользователям узла через
+6695:# дальше — свои ключи curl, без адреса и без --proxy.
+6696:tg_curl() {
+6702:        printf 'url = "https://api.telegram.org/bot%s/%s"\n' "$tok" "$m"
+6704:    } | curl -K - "$@"
+6708:    tg_curl "$1" -s -X POST -H "Content-Type: application/json" -d "$2" 2>/dev/null
+6784:# curl с ключом: заголовок уходит через конфиг-файл 0600, а не аргументом —
+6786:# Перенаправление — только на https (--proto-redir =https, как ghkey в панели): на http curl не пойдёт — и с ключом,
+6788:kaskad_gh_curl() {   # <ключ|""> <url> <файл> [max-time]; 0 = скачан непустой файл
+6793:        curl -fsSL --proto-redir =https --config "$cfg" --connect-timeout 10 --max-time "$mt" -o "$out" "$url" 2>/dev/null; rc=$?
+6796:        curl -fsSL --proto-redir =https --connect-timeout 10 --max-time "$mt" -o "$out" "$url" 2>/dev/null; rc=$?
+7261:        local response; response=$(tg_curl "getUpdates?offset=${offset}&timeout=30" -s --max-time 35 2>/dev/null)
+7369:EGRESS_TESTURL="${EGRESS_TESTURL:-https://api.telegram.org/}"
+9925:    if ! curl -fsSL --retry 2 --connect-timeout 15 --max-time 120 --proto-redir =https -o "$x/$z" \
+9926:            "https://github.com/XTLS/Xray-core/releases/download/${EGRESS_XVER}/${z}"; then
+10208:# ── BOT_PROXY lives in kaskad config (the bash bot sources it for curl) ──────
+10411:        base="https://raw.githubusercontent.com/${AWG_REPO}/${ref}/bin"
+10413:        kaskad_gh_curl "$tok" "$base/amneziawg-go-linux-$arch" "$d/amneziawg-go" 90 || continue
+10414:        kaskad_gh_curl "$tok" "$base/awg-linux-$arch" "$d/awg" 60 || continue
+11456:        # адрес подписки — через stdin (-K -), не аргументом: argv виден всем через /proc/<pid>/cmdline (как tg_curl)
+11458:        raw="$(printf 'url = "%s"\n' "$u" | curl -fsSL --max-time 25 -K - 2>/dev/null)" || rc=$?
+11863:        code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 6 \
+12536:        local ip; ip=$(curl -s --max-time 8 --socks5-hostname 127.0.0.1:${EGRESS_SOCKS_PORT} https://api.ipify.org 2>/dev/null)
+12550:    r=$(curl -s -o /dev/null -w '%{http_code} %{time_appconnect} %{time_total}' --max-time 2 \
+13082:               local c; c=$(tg_curl "getUpdates?limit=1&offset=-1" -s | jq -r '.result[0].message.chat.id // empty')
+13200:    k3_is_k3_script "$K3_SELF" || return 0          # bash <(curl …), --lib в тестах на чужом файле и т.п.
+13440:# nftables. Тогда переезд откладывается. bash <(curl …) и curl … | bash сами перезапускаются с файла (K3_G).
+13863:# После загрузки unattended-upgrades по многу минут держит блокировку dpkg, и apt-get с коротким
+13867:# То же делает ядро на Python (lib/kaskad/aptlock.py) для своих apt-get.
+13959:# apt-get "$@" (вывод — в никуда, как и раньше), когда apt свободен; с тем же сроком ожидания блокировки у
+13968:    DEBIAN_FRONTEND=noninteractive apt-get -o "DPkg::Lock::Timeout=${K3_APT_WAIT}" "$@" >/dev/null 2>&1
+13970:# apt-get install без удалений. 0 — поставлено; 2 — apt удалил бы пакеты (ничего не ставим);
+13974:    sim=$(DEBIAN_FRONTEND=noninteractive apt-get -s install "$@" 2>/dev/null)
+13985:    if command -v apt-get >/dev/null 2>&1; then
+14015:    command -v apt-get >/dev/null 2>&1 || return 0
+14023:    command -v apt-get >/dev/null 2>&1 && ! command -v netfilter-persistent >/dev/null 2>&1 && k3_os_supported
+14030:    command -v apt-get >/dev/null 2>&1 || return 0
+14383:    local out="$1" tok url="https://raw.githubusercontent.com/${K3_REPO}/v2.13/install.sh"
+14385:    kaskad_gh_curl "$tok" "$url" "$out" 120 && k3_is_2x_script "$out" && return 0
+14390:        if [ -n "$tok" ] && kaskad_gh_curl "$tok" "$url" "$out" 120 && k3_is_2x_script "$out"; then
+14478:    if command -v apt-get >/dev/null 2>&1 && ! command -v netfilter-persistent >/dev/null 2>&1; then
+16543:    { k3_can_ask && command -v apt-get >/dev/null 2>&1; } || return 1
+18727:    rm -f "${KASKAD_ROOT:-}/etc/letsencrypt/renewal-hooks/deploy/50-kaskad-tt" "${KASKAD_ROOT:-}/etc/tmpfiles.d/kaskad-sni.conf"
+111042:# Средства сборки accel-ppp (gw/inbounds/accel.py BUILD_DEPS без curl и ca-certificates: они нужны и самой системе).
+111476:    [ "$(jq -r '(.site // {}) | ((.domain // "") != "") and (.cert == "letsencrypt")' "$KASKAD_DIR/state.json" 2>/dev/null)" = "true" ]
+111532:    if [ "$K3_SITE_CERT" = letsencrypt ]; then
+111569:    [ "$K3_SITE_CERT" = letsencrypt ] && [ -z "${K3_SITE_COMPACT:-}" ] && k3_site_users_text
+111571:    if [ "$K3_SITE_MODE" != site ] && [ "$K3_SITE_P443" != true ] && [ "$K3_SITE_CERT" = letsencrypt ]; then
+111600:        if [ "$K3_SITE_CERT" = letsencrypt ]; then echo -e " 2) $(t SITE_M_CERT_LE)"
+111756:    if [ "$K3_SITE_CERT" != letsencrypt ]; then
+111794:    [ "$K3_SITE_CERT" = letsencrypt ] || return 0
+111804:    [ "$K3_SITE_CERT" = letsencrypt ] || return 1
+111877:    if [ "$to" = on ] && [ "$K3_SITE_CERT" != letsencrypt ]; then
+112186:    if [ "$K3_SITE_CERT" != letsencrypt ] || [ "$K3_SITE_STAGING" = true ]; then
+112356:# 9: проверить сайт (kaskadctl site check: curl к себе по домену) — вердикт словами и что сделать.
+112383:    d=$(k3_jq 'select(.use.panel == true and .cert.kind == "letsencrypt") | .domain_unicode // .domain')
+112384:    dt=$(k3_jq 'select(.use.panel == true and .cert.kind == "letsencrypt") | .cert.not_after[0:10]')
+113274:    f="${KASKAD_ROOT:-}/etc/letsencrypt/renewal/$d.conf"
+114545:    # галочка — только когда команда реально стоит и это Kaskad 3 (bash <(curl …) сюда приходит уже с файла, K3_G)
+114562:    # новый движок возможен (k3_os_supported), и отдельной транзакцией: его сбой не мешает jq и curl.
+114564:    for cmd in jq curl qrencode python3; do command -v "$cmd" &>/dev/null || need_install=1; done
+114570:        # на экране, без бегущих точек); не дождались — apt-get ниже сразу откажут (k3_apt_get).
+114571:        command -v apt-get &>/dev/null && { k3_apt_wait || K3_APT_GAVE_UP=$SECONDS; }
+114574:        if command -v apt-get &>/dev/null; then
+114576:            k3_apt_get install -y --no-remove qrencode jq curl procps python3
+114579:            dnf install -y jq qrencode curl procps-ng python3 > /dev/null 2>&1
+114581:            yum install -y jq qrencode curl procps-ng python3 > /dev/null 2>&1
+114607:    k3_boot_done              # запуск с временной копии (bash <(curl …)): программа уже в /opt — копию удалить
+12:#   export GOAMNEZIA_PAT="YOUR_READ_ONLY_GITHUB_TOKEN"; bash <(printf 'Authorization: token %s\n' "$GOAMNEZIA_PAT" | curl -fsSL -H @- https://raw.githubusercontent.com/anten-ka/goamnezia_pro/main/bootstrap.sh)
+16:# отдельной команды (нет docker, оборвался curl) и вернуться к выбору, а не
+311:# это три curl с таймаутами: без интернета экран «думал» бы по 15 секунд.
+5236:# через `curl | bash` stdin занят телом скрипта. `read … </dev/tty 2>/dev/null` не гасил неудачу самого
+5276:# сеть не ответила). Заголовок с ключом — в stdin curl (-K -, настройки), а не в аргументах: argv виден любому
+5282:            } | curl -sSL --max-time 60 -K - -o "$out" -w '%{http_code}' "$url" 2>/dev/null ) || code=""
+5293:    code=$(_su_get "$1" "https://api.github.com/repos/$2/commits/$3" "$tmp" "application/vnd.github.sha")
+5314:    code=$(_su_get "$1" "https://raw.githubusercontent.com/$2/$3/lib/common.sh" "$tmp")
+5327:# печатается: живёт в переменной вызывающего, уходит только в stdin curl (_su_get) и в окружение загрузчика.
+5466:    code=$(_su_get "$pat" "https://raw.githubusercontent.com/${repo}/${src}/bootstrap.sh" "$loader")
+6473:# Вид сертификата, которым сайт отдаётся сейчас: letsencrypt | selfsigned | "".
+6474:# Пустое поле у режима с сайтом читаем как letsencrypt — как и модуль сайта:
+6479:        letsencrypt) printf 'letsencrypt' ;;
+6481:        *) if _site_has_site; then printf 'letsencrypt'; else printf ''; fi ;;
+6488:    [ "$(_site_cert_kind)" = "letsencrypt" ] && [ -n "$(_cfg '.domain')" ]
+7316:# vhost (старый сертификат остаётся в /etc/letsencrypt и лимита не тратит); в
+7362:    url="https://raw.githubusercontent.com/${repo}/${ref}/templates_catalog.json"
+7364:    # curl -# рисует полосу загрузки: 14 МБ без признаков движения выглядят
+7367:    # Ключ — в stdin curl, а не в аргументах: см. загрузку bootstrap.sh выше.
+7369:         | curl -fL --progress-bar -K - -o "$tmp" "$url"; then
+7461:    if [ "$(_site_cert_kind)" != "letsencrypt" ]; then
+8587:    local id="$1" ch card rec list label choice cmode curl creq ask
+8592:        cmode=$(_json_field "$card" .mode); curl=$(_json_field "$card" .url); creq=$(_json_field "$card" .require_token)
+8615:        [ -n "$curl" ] && echo -e "  ${CYAN}7${NC}) $(t ag_item_qr)"
+8689:                if [ -z "$curl" ]; then
+8694:                    _qr_utf8 "$curl"
+9349:# EOF (терминал закрылся, `curl … | bash` без терминала) — отмена с отметкой
+11830:    [ "$(_cfg '.site.cert')" = "letsencrypt" ]   || { printf 'untrusted_cert'; return 0; }
+11883:# сертификата (letsencrypt | selfsigned), его срок и — для самоподписанного —
+11894:    [ -n "$cert" ] || cert="letsencrypt"
+11919:    [ -n "$(_cfg '.panel.miniapp_path')" ] && [ "$cert" = "letsencrypt" ] && [ -n "$domain" ] && panel=true
+14113:    # bootstrap (exec bash) и `curl | bash`: stdin может быть не терминалом, и

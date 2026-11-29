@@ -1,0 +1,6 @@
+component=kaskad-pro
+commit=05e2c1a626b4e0c7c640a271554d377058ed6978
+os=ubuntu24.04
+arch=amd64
+status=INCOMPLETE
+missing=target-kernel-headers,apt-dependency-closure,external-runtime-dependencies

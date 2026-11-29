@@ -1,0 +1,6 @@
+component=goVLESS
+commit=996a4829ebd53d9bfd41e2cc1ce11f8f906404d1
+os=ubuntu24.04
+arch=amd64
+status=INCOMPLETE
+missing=target-kernel-headers,apt-dependency-closure,external-runtime-dependencies
