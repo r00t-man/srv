@@ -42,7 +42,7 @@ get_ip() {
 show_promo() {
     clear
     echo -e "${MAGENTA}╔══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${MAGENTA}║          ХОСТИНГ СО СКИДКОЙ ДО -60% ОТ ANTEN-KA              ║${NC}"
+    echo -e "${MAGENTA}║          ХОСТИНГ СО СКИДКОЙ ДО -60% ОТ HONEST VPN              ║${NC}"
     echo -e "${MAGENTA}╚══════════════════════════════════════════════════════════════╝${NC}"
     echo -e "${CYAN}  >>> Ссылка: $PROMO_LINK ${NC}"
     echo -e "\n${MAGENTA}❖ •••••••••••••••••• АКТУАЛЬНЫЕ ПРОМОКОДЫ •••••••••••••••••• ❖${NC}"
@@ -134,7 +134,7 @@ install_deps
 show_promo # Промо теперь только один раз при старте
 
 while true; do
-    echo -e "\n${MAGENTA}=== GoTelegram Manager (by anten-ka) ===${NC}"
+    echo -e "\n${MAGENTA}=== GoTelegram Manager (by Honest VPN) ===${NC}"
     echo -e "1) ${GREEN}Установить / Обновить прокси${NC}"
     echo -e "2) Показать данные подключения${NC}"
     echo -e "3) ${YELLOW}Показать PROMO снова${NC}"

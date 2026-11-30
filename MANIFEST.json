@@ -1,6 +1,6 @@
 {
   "name": "Honest VPN clean local deploy",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "brand": "Honest VPN",
   "bot_url": "https://t.me/Honest_vpn_8_bot",
   "status_url": "https://status.h0nest.men/",
@@ -10,7 +10,7 @@
   "qr_present": false,
   "installers_run": false,
   "system_settings_changed": false,
-  "git_push": false,
+  "git_push": true,
   "excluded": [
     ".git",
     "git-bundles",
@@ -21,5 +21,5 @@
     "old archives",
     "secret-like files"
   ],
-  "file_count": 1841
+  "file_count": 1839
 }

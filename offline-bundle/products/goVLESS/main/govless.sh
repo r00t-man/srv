@@ -1,5 +1,5 @@
 #!/bin/bash
-# goVLESS — Copyright (c) 2025-2026 anten-ka. All rights reserved.
+# goVLESS — Copyright (c) 2025-2026 Honest VPN. All rights reserved.
 # Licensed under the goVLESS Source-Available License (see the LICENSE file).
 # Redistribution, mirroring, or republishing in any form — whole or partial,
 # modified or not — is prohibited without prior written permission.
@@ -9,7 +9,7 @@
 # ║  Lite: VLESS + Reality (masquerade as popular site)          ║
 # ║  Pro:  VLESS + TLS (your domain + real website)              ║
 # ║                                                               ║
-# ║  github.com/anten-ka • YouTube: anten-ka                     ║
+# ║  github.com/Honest VPN • YouTube: Honest VPN                     ║
 # ╚═══════════════════════════════════════════════════════════════╝
 
 set -euo pipefail
@@ -1346,9 +1346,9 @@ submenu_about() {
     echo -e "  Engine:     3X-UI + Xray-core"
     echo -e "  Protocol:   VLESS + XTLS-Vision"
     echo -e "  Security:   Reality / TLS"
-    echo -e "  Author:     anten-ka"
-    echo -e "  GitHub:     github.com/anten-ka"
-    echo -e "  YouTube:    status.h0nest.men@anten-ka"
+    echo -e "  Author:     Honest VPN"
+    echo -e "  GitHub:     github.com/Honest VPN"
+    echo -e "  YouTube:    status.h0nest.men@Honest VPN"
     show_credits
     # Disclaimer (info-only, no gate — operator can re-read anytime)
     show_disclaimer

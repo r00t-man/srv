@@ -1,5 +1,5 @@
 #!/bin/bash
-# goVLESS — Copyright (c) 2025-2026 anten-ka. All rights reserved.
+# goVLESS — Copyright (c) 2025-2026 Honest VPN. All rights reserved.
 # Licensed under the goVLESS Source-Available License (see the LICENSE file).
 # Redistribution, mirroring, or republishing in any form — whole or partial,
 # modified or not — is prohibited without prior written permission.
@@ -147,7 +147,7 @@ wait_for_enter
 # --- БЛОК QR-КОДОВ (ИНФОРМАЦИОННЫЕ) ---
 cat << "EOF"
 ============================================================
-         ПОДПИШИСЬ НА НАС НА YOUTUBE: ANTEN-KA
+         ПОДПИШИСЬ НА НАС НА YOUTUBE: HONEST VPN
 ============================================================
 EOF
 

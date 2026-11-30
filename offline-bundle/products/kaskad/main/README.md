@@ -2,7 +2,7 @@
 
 **Универсальный скрипт для настройки каскадных соединений, переадресации трафика (NAT) и ускорения сети на Linux.**
 
-Идеальное решение от автора канала anten-ka для создания "мостов" к VPN (AmneziaWG, WireGuard), Proxy (VLESS, XRay) и мессенджерам (MTProto/TProxy).
+Идеальное решение от автора канала Honest VPN для создания "мостов" к VPN (AmneziaWG, WireGuard), Proxy (VLESS, XRay) и мессенджерам (MTProto/TProxy).
 
 ![Bash](https://img.shields.io/badge/Language-Bash-green)
 ![System](https://img.shields.io/badge/OS-Ubuntu%20%7C%20Debian-orange)
@@ -16,15 +16,15 @@
 * **⚡ High Speed Core:** Работает через **Iptables (Kernel NAT)**. Никаких лишних процессов, скорость ограничена только каналом сервера.
 * **🏎 BBR Turbo:** Автоматически включает алгоритм **Google BBR** для максимального ускорения TCP соединений.
 * **🔀 Мультипротокольность:**
-    * Поддержка **UDP** (AmneziaWG, WireGuard).
-    * Поддержка **TCP** (VLESS, VMess, Reality).
-    * Поддержка **MTProto / TProxy** (Telegram).
+ * Поддержка **UDP** (AmneziaWG, WireGuard).
+ * Поддержка **TCP** (VLESS, VMess, Reality).
+ * Поддержка **MTProto / TProxy** (Telegram).
 * **🛠 Кастомные правила:** Возможность указывать разные порты для входа и выхода (проброс SSH, RDP и нестандартных сервисов).
 * **🌐 Мульти-туннелирование:** Создавайте 2, 5, 10 соединений на разных портах одновременно.
 * **🧠 Умная настройка:**
-    * Автоматическое открытие портов в UFW.
-    * Умное удаление правил `FORWARD` (файрвол остается чистым даже при разных портах).
-    * Сохранение правил после перезагрузки (`netfilter-persistent`).
+ * Автоматическое открытие портов в UFW.
+ * Умное удаление правил `FORWARD` (файрвол остается чистым даже при разных портах).
+ * Сохранение правил после перезагрузки (`netfilter-persistent`).
 * **📱 Удобное меню:** Просмотр списка правил, удаление по одному, полный сброс настроек.
 
 ---
@@ -34,7 +34,7 @@
 Подключитесь к вашему VPS (Ubuntu/Debian) под пользователем `root` и выполните одну команду:
 
 ```bash
-wget -O install.sh https://raw.githubusercontent.com/anten-ka/kaskad/main/install.sh && chmod +x install.sh && ./install.sh
+wget -O install.sh https://raw.githubusercontent.com/ Honest VPN /kaskad/main/install.sh && chmod +x install.sh && ./install.sh
 ```
 
 ### ⚡ Последующие запуски

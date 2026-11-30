@@ -69,7 +69,6 @@ curl -fsSL https://raw.githubusercontent.com/anten-ka/govless-lite-version/main/
 **Вступить / оформить подписку:** **https://t.me/Honest_vpn_8_bot**
 
 <p>
-  <img src="docs/anten-ka-club-qr.png" alt="Honest VPN — QR" width="220" />
 </p>
 
 *Наведите камеру телефона на QR — откроется страница вступления в клуб и доступа к PRO-скриптам и закрытому чату.*

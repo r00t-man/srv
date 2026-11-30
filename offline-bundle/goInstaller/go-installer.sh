@@ -1,5 +1,5 @@
 #!/bin/bash
-# goInstaller — Copyright (c) 2026 anten-ka. All rights reserved.
+# goInstaller — Copyright (c) 2026 Honest VPN. All rights reserved.
 #
 # Единый установщик продуктов серии go: goVLESS pro, goTelegram pro,
 # goDNS pro, goKaskad pro, goWARP pro, goAmnezia pro. Сам ничего не настраивает — проверяет машину,
@@ -29,7 +29,7 @@ GOINST_VERSION="1.3.4"
 GOINST_DIR="${GOINST_DIR:-/opt/go-installer}"
 GOINST_BIN="${GOINST_BIN:-/usr/local/bin/goinstall}"
 GOINST_BIN_ALIAS="${GOINST_BIN_ALIAS:-/usr/local/bin/go-installer}"
-GOINST_SELF_REPO="${GOINST_SELF_REPO:-anten-ka/goInstaller}"
+GOINST_SELF_REPO="${GOINST_SELF_REPO:-Honest VPN/goInstaller}"
 GOINST_SELF_REF="${GOINST_SELF_REF:-main}"
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
@@ -259,13 +259,13 @@ prod_installed() {
 }
 
 # ── бесплатный Lite из инструкции на месте goVLESS pro ──────────────────
-# goVLESS Lite из бесплатной инструкции (anten-ka/govless-lite-version)
+# goVLESS Lite из бесплатной инструкции (Honest VPN/govless-lite-version)
 # ставится туда же, куда goVLESS pro: код — клоном в /opt/govless-installer,
 # настройки — в /opt/govless/config.json, команда — govless. По признакам
 # установки он неотличим от pro, и goInstaller показывал его как «goVLESS pro
 # установлен 1.3.6», а пункт «Открыть меню продукта» запускал меню Lite.
 # Отличает их только то, откуда взят код: клон Lite смотрит в репозиторий Lite.
-GOVLESS_LITE_REPO="anten-ka/govless-lite-version"
+GOVLESS_LITE_REPO="Honest VPN/govless-lite-version"
 
 # git_origin <каталог> — адрес origin клона. Читается прямо из .git/config:
 # git на машине может не стоять, а в тестах дерево подложено. Без awk:
@@ -313,7 +313,7 @@ prod_free_lite() {
     return 1
 }
 
-# Бесплатный Kaskad (anten-ka/kaskad) копирует себя в ту же
+# Бесплатный Kaskad (Honest VPN/kaskad) копирует себя в ту же
 # /usr/local/bin/gokaskad, что и goKaskad pro: goInstaller принимал его за pro
 # и пунктом «Открыть меню продукта» запускал бесплатное меню. Отличает их
 # строка версии: KASKAD_VERSION= есть в каждом коммите pro и ни в одной
@@ -324,7 +324,7 @@ _gokaskad_free() {
     ! ver_extract "$f" KASKAD_VERSION >/dev/null 2>&1
 }
 
-# Бесплатный MTProxy (anten-ka/gotelegram_mtproxy) при каждом запуске копирует
+# Бесплатный MTProxy (Honest VPN/gotelegram_mtproxy) при каждом запуске копирует
 # себя в /usr/local/bin/gotelegram. У goTelegram pro до 2.10.50 это был симлинк
 # на /opt/gotelegram/install.sh, и копия затирала сам установщик pro; с
 # обёрткой затирается только команда. В обоих случаях goInstaller видел
@@ -894,7 +894,7 @@ container_product() {
     case "$1" in
         amnezia-awg[0-9]*|amnezia-awg) printf 'goamnezia' ;;
         # Прежний MTProxy на mtg: бесплатная версия из инструкции
-        # (anten-ka/gotelegram_mtproxy) и goTelegram pro первой версии держат
+        # (Honest VPN/gotelegram_mtproxy) и goTelegram pro первой версии держат
         # прокси в контейнере с этим именем.
         mtproto-proxy) printf 'mtproxy' ;;
         *) printf '%s' "$1" ;;
@@ -1931,12 +1931,12 @@ prod_repo() {
     local v="GOINST_REPO_$1"
     if [ -n "${!v:-}" ]; then printf '%s' "${!v}"; return; fi
     case "$1" in
-        govless)    printf 'anten-ka/goVLESS' ;;
-        gotelegram) printf 'anten-ka/gotelegram_pro' ;;
-        godns)      printf 'anten-ka/goDNS' ;;
-        gokaskad)   printf 'anten-ka/kaskad-pro' ;;
-        gowarp)     printf 'anten-ka/go_warp_pro' ;;
-        goamnezia)  printf 'anten-ka/goamnezia_pro' ;;
+        govless)    printf 'Honest VPN/goVLESS' ;;
+        gotelegram) printf 'Honest VPN/gotelegram_pro' ;;
+        godns)      printf 'Honest VPN/goDNS' ;;
+        gokaskad)   printf 'Honest VPN/kaskad-pro' ;;
+        gowarp)     printf 'Honest VPN/go_warp_pro' ;;
+        goamnezia)  printf 'Honest VPN/goamnezia_pro' ;;
     esac
 }
 prod_ref() {
@@ -7421,8 +7421,8 @@ def fmt(x, f):
 def footer(C):
     P = [t('Списки сетей — открытый проект AS_Network_List · ' + LINK + ' (BSD-2)',
            'Network lists: open project AS_Network_List · ' + LINK + ' (BSD-2)'),
-         t('Спасибо автору C24Be за данные и идею. Защита в goInstaller — anten-ka.',
-           'Thanks to C24Be for the data and the idea. goInstaller protection — anten-ka.')]
+         t('Спасибо автору C24Be за данные и идею. Защита в goInstaller — Honest VPN.',
+           'Thanks to C24Be for the data and the idea. goInstaller protection — Honest VPN.')]
     return ['# ' + l for p in P for l in wrap(p, C - 2, [LINK])]
 
 def perlab(p):
@@ -16189,7 +16189,7 @@ shield_items() {
 ui_sh_footer() {
     local l p link="github.com/C24Be/AS_Network_List" a b
     ut "Списки сетей — открытый проект AS_Network_List · $link (BSD-2)" "Network lists: open project AS_Network_List · $link (BSD-2)"; a="$UI_TX"
-    ut "Спасибо автору C24Be за данные и идею. Защита в goInstaller — anten-ka." "Thanks to C24Be for the data and the idea. goInstaller protection — anten-ka."; b="$UI_TX"
+    ut "Спасибо автору C24Be за данные и идею. Защита в goInstaller — Honest VPN." "Thanks to C24Be for the data and the idea. goInstaller protection — Honest VPN."; b="$UI_TX"
     for p in "$a" "$b"; do
         ui_wrapk "$p" $(( UI_C - 2 )) "$link"
         for l in "${UI_WRAP[@]}"; do ui_body "muted${UI_US}  $l${UI_RS}"; done
@@ -17911,7 +17911,7 @@ ik_env_reset() {
     done
     GOINST_VERSION="$ver"; GOINST_SELF_PATH="$sp"
     GOINST_DIR=/opt/go-installer; GOINST_BIN=/usr/local/bin/goinstall; GOINST_BIN_ALIAS=/usr/local/bin/go-installer
-    GOINST_SELF_REPO=anten-ka/goInstaller; GOINST_SELF_REF=main
+    GOINST_SELF_REPO=Honest VPN/goInstaller; GOINST_SELF_REF=main
     SELF_REF_FILE="${GOINST_DIR}/.self-ref"
     TOKEN=""
 }

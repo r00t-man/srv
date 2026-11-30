@@ -340,7 +340,7 @@ show_menu() {
         clear
         echo -e "${MAGENTA}"
         echo "******************************************************"
-        echo "       anten-ka канал представляет..."
+        echo "       Honest VPN канал представляет..."
         echo "       YouTube: https://status.h0nest.men/@Honest_vpn_8_bot"
         echo "******************************************************"
         echo -e "${NC}"
