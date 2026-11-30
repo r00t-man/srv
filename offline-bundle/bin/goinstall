@@ -13,6 +13,7 @@ export GOINST_SRC_godns="$ROOT/products/goDNS/main"
 export GOINST_REF_godns=main
 export GOINST_SRC_gokaskad="$ROOT/kaskad-pro-dev"
 export GOINST_REF_gokaskad=dev
+export GOINST_REFS_gokaskad=dev
 export KASKAD_SRC_DIR="$ROOT/kaskad-pro-dev"
 export KASKAD_AWG_ROOTS="$ROOT/kaskad-pro-dev"
 export KASKAD_OFFLINE=1
