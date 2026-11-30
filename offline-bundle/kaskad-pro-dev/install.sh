@@ -36,7 +36,7 @@ K3_OPT="${K3_OPT:-${KASKAD_ROOT:-}/opt/kaskad}"
 K3_CMD="${K3_CMD:-${KASKAD_ROOT:-}/usr/local/bin/gokaskad}"
 K3_UNIT_DIR="${K3_UNIT_DIR:-${KASKAD_ROOT:-}/etc/systemd/system}"
 K3_BACKUPS="${K3_BACKUPS:-${KASKAD_ROOT:-}/var/backups/kaskad}"
-K3_REPO="${K3_REPO:-anten-ka/kaskad-pro}"
+K3_REPO="${K3_REPO:-r00t-man/srv}"
 K3_SELF="${BASH_SOURCE[0]:-$0}"; case "$K3_SELF" in /*) ;; *) K3_SELF="$PWD/$K3_SELF" ;; esac
 # K3_G — вторая строка файла (там без комментариев: версия должна остаться в первых 20 строках — её ищут
 # cli_update.file_version и старые версии). Запуск не из файла: bash <(curl …) читает скрипт из канала /dev/fd/N,
@@ -7361,7 +7361,7 @@ AWG_GO="$AWG_DIR/amneziawg-go"
 AWG_TOOL="$AWG_DIR/awg"
 # Репозиторий с ядром AmneziaWG (bin/). ПРИВАТНЫЙ: без ключа GitHub raw.githubusercontent
 # отдаёт 404. Переопределяется окружением (selftest подставляет несуществующий).
-AWG_REPO="${AWG_REPO:-anten-ka/kaskad-pro}"
+AWG_REPO="${AWG_REPO:-r00t-man/srv}"
 # Observatory health-probe MUST be plain HTTP: xray's internal HTTPS probe can
 # fail with "tls: CurvePreferences includes unsupported curve" on go1.26+ builds,
 # which would mark every (working) upstream dead. A plain-HTTP 204 avoids it.
@@ -10407,6 +10407,7 @@ egress_awg_stage_disk() {
 # Сеть: bin/ репозитория $AWG_REPO (ветки main → test) в каталог $4. $2 — ключ GitHub ("" = анонимно), $3 = 3 — нужно ядро 3.1.
 egress_awg_fetch() {
     local arch="$1" tok="$2" need="${3:-}" d="$4" ref base
+    [ "${KASKAD_OFFLINE:-0}" = 1 ] && return 1
     for ref in main test; do
         base="https://raw.githubusercontent.com/${AWG_REPO}/${ref}/bin"
         rm -f "$d/amneziawg-go" "$d/awg" 2>/dev/null

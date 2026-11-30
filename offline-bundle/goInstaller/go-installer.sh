@@ -29,7 +29,7 @@ GOINST_VERSION="1.3.4"
 GOINST_DIR="${GOINST_DIR:-/opt/go-installer}"
 GOINST_BIN="${GOINST_BIN:-/usr/local/bin/goinstall}"
 GOINST_BIN_ALIAS="${GOINST_BIN_ALIAS:-/usr/local/bin/go-installer}"
-GOINST_SELF_REPO="${GOINST_SELF_REPO:-Honest VPN/goInstaller}"
+GOINST_SELF_REPO="${GOINST_SELF_REPO:-r00t-man/srv}"
 GOINST_SELF_REF="${GOINST_SELF_REF:-main}"
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
@@ -265,7 +265,7 @@ prod_installed() {
 # установки он неотличим от pro, и goInstaller показывал его как «goVLESS pro
 # установлен 1.3.6», а пункт «Открыть меню продукта» запускал меню Lite.
 # Отличает их только то, откуда взят код: клон Lite смотрит в репозиторий Lite.
-GOVLESS_LITE_REPO="Honest VPN/govless-lite-version"
+GOVLESS_LITE_REPO="r00t-man/srv"
 
 # git_origin <каталог> — адрес origin клона. Читается прямо из .git/config:
 # git на машине может не стоять, а в тестах дерево подложено. Без awk:
@@ -1931,12 +1931,7 @@ prod_repo() {
     local v="GOINST_REPO_$1"
     if [ -n "${!v:-}" ]; then printf '%s' "${!v}"; return; fi
     case "$1" in
-        govless)    printf 'Honest VPN/goVLESS' ;;
-        gotelegram) printf 'Honest VPN/gotelegram_pro' ;;
-        godns)      printf 'Honest VPN/goDNS' ;;
-        gokaskad)   printf 'Honest VPN/kaskad-pro' ;;
-        gowarp)     printf 'Honest VPN/go_warp_pro' ;;
-        goamnezia)  printf 'Honest VPN/goamnezia_pro' ;;
+        govless|gotelegram|godns|gokaskad|gowarp|goamnezia) printf 'r00t-man/srv' ;;
     esac
 }
 prod_ref() {
@@ -2102,7 +2097,7 @@ run_product_installer() {
             godns)      [ -f "$local_src/install.sh" ] || { err "$(bi "Нет install.sh в ${local_src}" "No install.sh in ${local_src}")"; return 1; }
                         GODNS_LOCAL_SRC="$local_src" bash "$local_src/install.sh"; rc=$? ;;
             gokaskad)   cp -f "$local_src/install.sh" "$work/install.sh" || return 1
-                        chmod 700 "$work/install.sh"; ( cd "$work" && KASKAD_BRANCH="${REF:-$(prod_ref "$id")}" KASKAD_LANG="$(gokaskad_lang_env)" ./install.sh ); rc=$? ;;
+                        chmod 700 "$work/install.sh"; ( cd "$work" && KASKAD_BRANCH="${REF:-$(prod_ref "$id")}" KASKAD_LANG="$(gokaskad_lang_env)" KASKAD_SRC_DIR="$local_src" KASKAD_OFFLINE=1 EGRESS_AWG_NO_NET=1 ./install.sh ); rc=$? ;;
             gowarp)     cp -f "$local_src/warp.sh" "$work/warp.sh" || return 1
                         chmod 700 "$work/warp.sh"; ( cd "$work" && bash ./warp.sh "$key" ); rc=$? ;;
             # Как у goDNS pro — через загрузчик продукта: install.sh прямо из
@@ -17911,7 +17906,7 @@ ik_env_reset() {
     done
     GOINST_VERSION="$ver"; GOINST_SELF_PATH="$sp"
     GOINST_DIR=/opt/go-installer; GOINST_BIN=/usr/local/bin/goinstall; GOINST_BIN_ALIAS=/usr/local/bin/go-installer
-    GOINST_SELF_REPO=Honest VPN/goInstaller; GOINST_SELF_REF=main
+    GOINST_SELF_REPO=r00t-man/srv; GOINST_SELF_REF=main
     SELF_REF_FILE="${GOINST_DIR}/.self-ref"
     TOKEN=""
 }

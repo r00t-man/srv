@@ -35,7 +35,7 @@ from . import paths, util
 from .i18n import tr
 
 KEY_RE = re.compile(r"(?:ghp_|github_pat_)[A-Za-z0-9_]{20,240}")           # whole string (fullmatch): no "\n" at the end
-REPO = os.environ.get("AWG_REPO") or "anten-ka/kaskad-pro"   # the repository of the core (awg.CORE_REPO)
+REPO = os.environ.get("AWG_REPO") or "r00t-man/srv"   # fallback only; local Honest VPN bundles are preferred
 REFS = ("main", "test")                                     # its branches, in the order fetch_core tries them
 OURS = ("bot", "config")                 # the sources save() and delete() write
 CHECK_TIMEOUT = 10                       # s per request; main, then test — at most two

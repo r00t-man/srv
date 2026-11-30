@@ -61,7 +61,7 @@ CORE = ("amneziawg-go", "awg")
 MARKERS = {"amneziawg-go": b"disable_cookies", "awg": b"DisableCookies"}
 # Download of the core when nothing is on disk (the panel, the bot, the CLI and the menu alike): bin/ of the
 # repository, main then test, with the GitHub key — the same files and the same key as install.sh egress_awg_fetch.
-CORE_REPO = ghkey.REPO                      # AWG_REPO of the environment, else anten-ka/kaskad-pro
+CORE_REPO = ghkey.REPO                      # AWG_REPO of the environment, else the Honest VPN mirror
 CORE_REFS = ghkey.REFS
 CORE_MAX = 64 * 1024 * 1024                  # bytes per file: a bigger answer is not the core
 UAPI_DIR = "/var/run/amneziawg"
@@ -167,6 +167,9 @@ def _wanted(arch):
 def fetch_core(runner, arch):
     """Download ``bin/{amneziawg-go,awg}-linux-<arch>`` (main, then test) with the GitHub key into the egress core
     directory /etc/kaskad/egress/awg — where the menu's egress_ensure_awg puts it too. -> the directory."""
+    if os.environ.get("KASKAD_OFFLINE") == "1":
+        raise InboundError(tr("gw_in_awg.err.no_key", arch=arch, files=_wanted(arch)),
+                           data={"needs_key": False, "key": "offline-bundle"})
     tok = gh_token()
     if not tok:
         raise InboundError(tr("gw_in_awg.err.no_key", arch=arch, files=_wanted(arch)),
