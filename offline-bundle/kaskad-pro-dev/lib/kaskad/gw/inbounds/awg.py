@@ -63,6 +63,7 @@ MARKERS = {"amneziawg-go": b"disable_cookies", "awg": b"DisableCookies"}
 # repository, main then test, with the GitHub key — the same files and the same key as install.sh egress_awg_fetch.
 CORE_REPO = ghkey.REPO                      # AWG_REPO of the environment, else the Honest VPN mirror
 CORE_REFS = ghkey.REFS
+CORE_PATH = getattr(ghkey, "CORE_PATH", "offline-bundle/kaskad-pro-dev/bin")
 CORE_MAX = 64 * 1024 * 1024                  # bytes per file: a bigger answer is not the core
 UAPI_DIR = "/var/run/amneziawg"
 PORT_RANGE = (30000, 60999)
@@ -157,7 +158,7 @@ def core_on_disk():
 def needs_key():
     """AmneziaWG cannot be installed for want of a GitHub key: no key to download the core, and no core on disk.
     The panel shows «Ввести ключ GitHub» right on the card by it (``needs_key`` of GET /api/gw/inbounds)."""
-    return not gh_token() and not core_on_disk()
+    return CORE_REPO != "r00t-man/srv" and not gh_token() and not core_on_disk()
 
 
 def _wanted(arch):
@@ -171,7 +172,7 @@ def fetch_core(runner, arch):
         raise InboundError(tr("gw_in_awg.err.no_key", arch=arch, files=_wanted(arch)),
                            data={"needs_key": False, "key": "offline-bundle"})
     tok = gh_token()
-    if not tok:
+    if not tok and CORE_REPO != "r00t-man/srv":
         raise InboundError(tr("gw_in_awg.err.no_key", arch=arch, files=_wanted(arch)),
                            data={"needs_key": True, "key": "none"})
     dst = os.path.join(paths.egress_dir(), "awg")
@@ -183,8 +184,11 @@ def fetch_core(runner, arch):
         for ref in CORE_REFS:
             got = {}
             for name in CORE:
-                url = "https://raw.githubusercontent.com/%s/%s/bin/%s-linux-%s" % (CORE_REPO, ref, name, arch)
-                req = urllib.request.Request(url, headers={"Authorization": "token " + tok, "User-Agent": "kaskad"})
+                url = "https://raw.githubusercontent.com/%s/%s/%s/%s-linux-%s" % (CORE_REPO, ref, CORE_PATH, name, arch)
+                headers = {"User-Agent": "Honest-VPN-Kaskad"}
+                if tok:
+                    headers["Authorization"] = "token " + tok
+                req = urllib.request.Request(url, headers=headers)
                 try:
                     with ghkey.open_github(req, 90) as r:            # the key stays with GitHub
                         data = r.read(CORE_MAX + 1)
@@ -464,7 +468,7 @@ class AwgFamily(WgFamily):
         elif find_core(runner) is None and find_source(runner, arch) is None:
             # install() downloads it (fetch_core); the SSH menu fetches it before the plan (egress_ensure_awg)
             needs_core = True
-            if gh_token():
+            if gh_token() or CORE_REPO == "r00t-man/srv":
                 warning = tr("gw_in_awg.warn.will_fetch")
             else:
                 why, no_key = tr("gw_in_awg.why.no_core"), True

@@ -84,8 +84,10 @@ LINKS = {"exit_guide": None}
 # ``region`` is a key of the catalog (hosting() gives the words); ``exit`` — a server there can be an exit (not in
 # Russia): AdminVPS sells Russia too, the page says «choose a country other than Russia».
 HOSTING = (
-    {"id": "adminvps", "name": "AdminVPS", "url": "https://t.me/centhost_bot?start=r_8126922538", "region": "setup.product.hostRuEu"},
-    {"id": "cloudvps", "name": "Cloud VPS", "url": "https://serv.host/?from=18028", "region": "setup.product.hostBy"},
+    {"id": "onecent", "name": "1Cent", "url": "https://t.me/centhost_bot?start=r_8126922538", "region": "setup.product.hostRuEu"},
+    {"id": "servhost", "name": "ServHost", "url": "https://serv.host/?from=18028", "region": "setup.product.hostRuEu"},
+    {"id": "pirshost", "name": "PirsHost", "url": "https://pirs.host/?ref=05Z7SHZN", "region": "setup.product.hostRuEu"},
+    {"id": "rakora", "name": "Rakora Cloud", "url": "https://rakora.cloud/r/GF2DPUU", "region": "setup.product.hostRuEu"},
 )
 
 DEVICES = ("iphone", "android", "windows", "mac", "router")       # the quick buttons; the full list — platforms
@@ -157,4 +159,4 @@ def doc(mode=None):
             "steps": [stage_doc(k) for k in RAIL[mode]], "welcome": stage_doc("welcome"),
             "extras": extras(), "devices": list(DEVICES),
             "platforms": platform_titles(), "device_platform": DEVICE_PLATFORM,
-            "protocol_cards": protocol_cards(), "base_mb": BASE_MB, "links": dict(LINKS, domain_buy=hosting_url("adminvps"), hosting=hosting())}
+            "protocol_cards": protocol_cards(), "base_mb": BASE_MB, "links": dict(LINKS, domain_buy=hosting_url("onecent"), hosting=hosting())}

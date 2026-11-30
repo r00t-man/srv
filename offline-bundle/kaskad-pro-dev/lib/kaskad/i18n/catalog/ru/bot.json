@@ -297,7 +297,7 @@
  "bot.menu.page_next": "дальше ➡️",
  "bot.menu.page_of": "{n} из {total}",
  "bot.menu.page_prev": "⬅️ назад",
- "bot.menu.promo": "<b>🏢 Хостинг, который работает</b>\n\n<b>🌍 РФ и Европа</b>\n👉 {eu_url}\n\n<code>OFF60</code> — 60% скидка\n<code>Honest VPN</code> — +20% (3мес)\n<code>Honest VPN</code> — +15% (6мес)\n<code>Honest VPN</code> — +5% (12мес)\n\n<b>🇧🇾 Беларусь</b>\n👉 {by_url}\n<code>OFF60</code> — 60% скидка",
+ "bot.menu.promo": "<b>🏢 Проверенные VPS-серверы</b>\n\nСсылки могут быть партнёрскими.\n\n<b>1Cent</b>\nhttps://t.me/centhost_bot?start=r_8126922538\n\n<b>ServHost</b>\nhttps://serv.host/?from=18028\n\n<b>PirsHost</b>\nhttps://pirs.host/?ref=05Z7SHZN\n\n<b>Rakora Cloud</b>\nhttps://rakora.cloud/r/GF2DPUU\n\nВыбирайте сервер с Debian/Ubuntu, публичным IPv4 и разрешённым TCP/UDP-трафиком.",
  "bot.menu.stale_button": "⌛ Кнопка устарела — откройте меню заново: /menu",
  "bot.menu.stale_message": "⌛ Сообщения, отправленные, пока бот не работал, не выполняю — откройте меню: /menu",
  "bot.menu.stale_toast": "⌛ Кнопка устарела — откройте меню заново",
