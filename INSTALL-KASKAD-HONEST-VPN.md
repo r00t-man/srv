@@ -2,7 +2,7 @@
 
 Актуальная версия сборки: `3.3.7.26`.
 
-Актуальный коммит установщика: `b011837`.
+Актуальный коммит сборки: проверяйте командой `git log -1 --oneline` после обновления.
 
 Источник: `https://github.com/r00t-man/srv`
 
@@ -19,10 +19,26 @@ apt-get install -y git curl ca-certificates bash gzip zstd tar iproute2 procps f
 
 ```bash
 mkdir -p /opt/antenka
-git clone --depth 1 --branch main \
-  https://github.com/r00t-man/srv.git \
-  /opt/antenka/honest-vpn
-cd /opt/antenka/honest-vpn
+REPO_DIR=/opt/antenka/honest-vpn
+
+if [ -d "$REPO_DIR/.git" ]; then
+  echo "Сборка уже есть: обновляю существующий репозиторий"
+  cd "$REPO_DIR"
+  git pull --ff-only origin main
+else
+  if [ -e "$REPO_DIR" ]; then
+    echo "Ошибка: $REPO_DIR существует, но это не Git-репозиторий"
+    echo "Проверьте каталог вручную и не запускайте git clone поверх него"
+    exit 1
+  fi
+  git clone --depth 1 --branch main \
+    https://github.com/r00t-man/srv.git \
+    "$REPO_DIR"
+  cd "$REPO_DIR"
+fi
+
+echo "Текущая сборка:"
+git log -1 --oneline
 ```
 
 ## Проверка комплекта
@@ -69,6 +85,69 @@ env GOINST_LANG=ru \
 ```
 
 Мастер может запросить домен или IP, протоколы, язык, порты и параметры каскада.
+
+Повторная установка выполняется той же командой: wrapper использует актуальные файлы из локального репозитория и ветку Kaskad PRO 3 `dev`.
+
+## Команды после установки
+
+Интерактивное контекстное меню Kaskad:
+
+```bash
+gokaskad
+```
+
+В меню выбирайте пункт цифрой и нажимайте Enter. Через него доступны правила проброса, шлюз для телефонов и роутеров, выходы, диагностика, система, обновление и настройки бота.
+
+Справка командной строки:
+
+```bash
+kaskadctl --help
+kaskadctl gw --help
+kaskadctl setup --help
+```
+
+Полезные проверки:
+
+```bash
+kaskadctl gw status
+kaskadctl gw check
+kaskadctl gw apply
+kaskadctl net status
+kaskadctl setup status
+```
+
+Журнал и службы:
+
+```bash
+tail -n 50 /var/log/kaskad.log
+journalctl -u 'kaskad-gw-*' -n 50 --no-pager
+systemctl --failed --no-pager
+```
+
+Быстрый старт в браузере:
+
+```bash
+kaskadctl setup link
+kaskadctl setup status
+```
+
+В Telegram-боте используйте `/start` или `/menu`. Перед командами бота задайте токен и Chat ID через меню `gokaskad`:
+
+```text
+8 → 1   токен Telegram-бота
+8 → 3   Chat ID владельца
+8 → 6   источник обновлений/ядра при необходимости
+```
+
+В этой сборке ядра AmneziaWG доступны публично из `r00t-man/srv`, поэтому для штатной загрузки ядер PAT не нужен.
+
+Обновление Kaskad из текущего репозитория:
+
+```bash
+cd /opt/antenka/honest-vpn
+git pull --ff-only origin main
+env GOINST_LANG=ru bash offline-bundle/bin/goinstall --install gokaskad dev
+```
 
 ## Проверка после установки
 
