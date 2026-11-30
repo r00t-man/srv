@@ -17896,6 +17896,9 @@ IK_MIN_MEM=1800; IK_MIN_DISK=2048
 # (обнуляется при загрузке, окружением не задаётся).
 IK_EUID_SIM=""
 ik_env_reset() {
+    # The branded local wrapper deliberately supplies the complete offline
+    # source tree. Preserve that contract even when the caller is root.
+    [ "${HONESTVPN_OFFLINE:-0}" = 1 ] && return 0
     [ -n "${GOINST_TEST:-}" ] && [ "${IK_EUID_SIM:-$EUID}" != 0 ] && return 0
     local v ver="$GOINST_VERSION" sp="$GOINST_SELF_PATH"
     for v in $(compgen -e); do
