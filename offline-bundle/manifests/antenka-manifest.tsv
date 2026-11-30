@@ -1,8 +1,0 @@
-component	local_path	checkout_sha	branch	working_tree	mirror	status
-goInstaller	/opt/antenka/goInstaller	00d2ea1c7f8c5d806b92258a154783222b6ba607	main	0	present	LOCAL
-goVLESS	/opt/antenka/goVLESS	996a4829ebd53d9bfd41e2cc1ce11f8f906404d1	main	0	present	LOCAL
-gotelegram_pro	/opt/antenka/gotelegram_pro	62a1fc75ce3c48e238e9f09be269077056e3f57c	main	0	present	LOCAL
-goDNS	/opt/antenka/goDNS	1fbc2a09c0a27e89bbdd4692551334c58b07d282	main	0	present	LOCAL
-kaskad-pro	/opt/antenka/kaskad-pro	05e2c1a626b4e0c7c640a271554d377058ed6978	main	0	present	LOCAL
-go_warp_pro	/opt/antenka/go_warp_pro	f65ee7e81529a72b6e92cbbadb6f2d3860ee9f68	main	0	present	LOCAL
-goamnezia_pro	/opt/antenka/goamnezia_pro	407c36536ae404c4c6536d2d4cf0d961ca61d699	main	0	present	LOCAL

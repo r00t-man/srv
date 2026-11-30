@@ -5021,7 +5021,7 @@ show_menu() {
         [ "$MODE" = "amnezia" ] && mode_label="AmneziaWG"
         [ "$MODE" = "both" ] && mode_label="3X-UI + AmneziaWG"
         echo -e "${MAGENTA}**********************************************************"
-        echo -e "  anten-ka · WARP Manager v${WARP_VERSION}      YouTube: @Honest_vpn_8_bot"
+        echo -e "  Honest VPN · WARP Manager v${WARP_VERSION}      YouTube: @Honest_vpn_8_bot"
         echo -e "**********************************************************${NC}"
         echo -e "  ${WHITE}Сервер:${NC} ${GREEN}${MY_IP}${NC}   ${WHITE}Режим:${NC} ${CYAN}${mode_label}${NC}"
         local any_running=0

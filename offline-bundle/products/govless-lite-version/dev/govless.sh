@@ -757,9 +757,9 @@ submenu_about() {
     echo -e "  Engine:     3X-UI + Xray-core"
     echo -e "  Protocol:   VLESS + XTLS-Vision"
     echo -e "  Security:   Reality / TLS"
-    echo -e "  Author:     anten-ka"
+    echo -e "  Author:     Honest VPN"
     echo -e "  GitHub:     github.com/anten-ka"
-    echo -e "  YouTube:    status.h0nest.men@anten-ka"
+    echo -e "  Support:    @Honest_vpn_8_bot"
     show_credits
     # Disclaimer (info-only, no gate — operator can re-read anytime)
     show_disclaimer

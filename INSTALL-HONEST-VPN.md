@@ -5,7 +5,7 @@
 Эта инструкция предназначена для локального комплекта:
 
 ```text
-/opt/antenka/honest-vpn-fork/
+/opt/honestvpn/honest-vpn-fork/
 ```
 
 Внутри него находятся локальные исходники продуктов, goInstaller, Kaskad PRO 3 из ветки `dev`, ядра AmneziaWG и каталог шаблонов сайта.
@@ -53,7 +53,7 @@ c218986bf71416492e8c52561c310f8577e495a6303527114d7d155410007dbb
 ```bash
 mkdir -p /opt
 tar --zstd -xf /opt/honest-vpn-local-fork-2026-11-25.tar.zst -C /opt
-cd /opt/antenka/honest-vpn-fork
+cd /opt/honestvpn/honest-vpn-fork
 ```
 
 Проверьте, что основные файлы на месте:
@@ -92,7 +92,7 @@ bash -n offline-bundle/kaskad-pro-dev/install.sh
 Используйте именно этот wrapper:
 
 ```bash
-/opt/antenka/honest-vpn-fork/offline-bundle/bin/goinstall
+/opt/honestvpn/honest-vpn-fork/offline-bundle/bin/goinstall
 ```
 
 Он автоматически задаёт:
@@ -119,8 +119,8 @@ KASKAD_SRC_DIR=локальный Kaskad PRO 3
 Эти команды не устанавливают продукты:
 
 ```bash
-cd /opt/antenka/honest-vpn-fork
-LOCAL=/opt/antenka/honest-vpn-fork/offline-bundle/bin/goinstall
+cd /opt/honestvpn/honest-vpn-fork
+LOCAL=/opt/honestvpn/honest-vpn-fork/offline-bundle/bin/goinstall
 
 sudo env GOINST_LANG=ru "$LOCAL" --list
 sudo env GOINST_LANG=ru "$LOCAL" --ports
@@ -165,7 +165,7 @@ sudo env GOINST_LANG=ru "$LOCAL" --check goamnezia pro
 Сначала выполните диагностику:
 
 ```bash
-LOCAL=/opt/antenka/honest-vpn-fork/offline-bundle/bin/goinstall
+LOCAL=/opt/honestvpn/honest-vpn-fork/offline-bundle/bin/goinstall
 sudo env GOINST_LANG=ru "$LOCAL" --check gokaskad
 ```
 
@@ -181,9 +181,9 @@ sudo env GOINST_LANG=ru \
 Если нужно запускать Kaskad напрямую, без goInstaller:
 
 ```bash
-cd /opt/antenka/honest-vpn-fork/offline-bundle/kaskad-pro-dev
+cd /opt/honestvpn/honest-vpn-fork/offline-bundle/kaskad-pro-dev
 sudo env KASKAD_BRANCH=dev \
-  KASKAD_SRC_DIR=/opt/antenka/honest-vpn-fork/offline-bundle/kaskad-pro-dev \
+  KASKAD_SRC_DIR=/opt/honestvpn/honest-vpn-fork/offline-bundle/kaskad-pro-dev \
   bash ./install.sh
 ```
 
@@ -317,8 +317,8 @@ cat /etc/os-release
 
 ```bash
 # 1. Перейти в локальный комплект
-cd /opt/antenka/honest-vpn-fork
-LOCAL=/opt/antenka/honest-vpn-fork/offline-bundle/bin/goinstall
+cd /opt/honestvpn/honest-vpn-fork
+LOCAL=/opt/honestvpn/honest-vpn-fork/offline-bundle/bin/goinstall
 
 # 2. Проверить комплект
 gzip -t offline-bundle/kaskad-pro-dev/assets/templates_catalog.json.gz

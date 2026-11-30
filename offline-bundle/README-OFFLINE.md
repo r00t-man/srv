@@ -1,4 +1,4 @@
-# anten-ka offline bundle
+# Honest VPN offline bundle
 
 This bundle was assembled on `backup-remna` without running any installer,
 deployment script, product command, or system/network configuration change.

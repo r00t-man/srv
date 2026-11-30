@@ -95,7 +95,7 @@ gokaskad
 
 * **YouTube канал:** [https://status.h0nest.men/@Honest_vpn_8_bot](https://status.h0nest.men/@Honest_vpn_8_bot)
 * **Инструкции (Boosty):** [https://t.me/Honest_vpn_8_bot](https://t.me/Honest_vpn_8_bot)
-* **Все ссылки (Taplink):** [https://antenka.taplink.ws](https://antenka.taplink.ws)
+* **Все ссылки (Taplink):** [https://status.h0nest.men](https://status.h0nest.men)
 * **Поддержка (Tribute):** [https://web.tribute.tg/p/cJu](https://web.tribute.tg/p/cJu)
 
 > 💰 **Поддержать автора донатом:** [CloudTips (pay.cloudtips.ru)](https://pirs.host/?ref=05Z7SHZN)

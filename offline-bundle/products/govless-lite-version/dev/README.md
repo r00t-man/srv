@@ -1,4 +1,4 @@
-# goVLESS — Anten-ka (Lite)
+# goVLESS — Honest VPN (Lite)
 
 VPN на базе **3X-UI + Xray (VLESS Reality)** с маскировкой под чужой сайт: anti-DPI, XTLS-Vision, без домена. Это community-сборка — режим **Lite**. Pro-режим (свой домен + TLS, сайт-прикрытие, Telegram-бот и мини-приложение) доступен подписчикам **Honest VPN**.
 
@@ -79,4 +79,4 @@ curl -fsSL https://raw.githubusercontent.com/anten-ka/govless-lite-version/main/
 - ☕ Boosty: https://t.me/Honest_vpn_8_bot
 - 🏆 Honest VPN (PRO-подписка + закрытый чат): https://t.me/Honest_vpn_8_bot
 
-© 2025–2026 anten-ka. Source-available (см. файл LICENSE).
+© 2025–2026 Honest VPN. Source-available (см. файл LICENSE).

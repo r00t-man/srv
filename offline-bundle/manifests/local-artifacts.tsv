@@ -1,8 +1,8 @@
 component	path	size	sha256	status
-AmneziaWG/Kaskad	/opt/antenka/amneziawg/tools/kaskad-pro-v3.1/SHA256SUMS	501	98009057b7c5276232964202a87fb3869cfd18060be02d704bd76811adc496c3	VERIFIED_LOCAL
-AmneziaWG/Kaskad	/opt/antenka/amneziawg/tools/kaskad-pro-v3.1/VERSIONS.txt	1951	e278a81841dfbea3071c9be8ca098c59fb73972bb287fdf768bed74071ab8ac6	VERIFIED_LOCAL
-AmneziaWG/Kaskad	/opt/antenka/amneziawg/tools/kaskad-pro-v3.1/amneziawg-go-linux-amd64	3403960	75975c2965f158700d465736683ee2548cf0aa19a65040923e9f333b207e8de6	VERIFIED_LOCAL
-AmneziaWG/Kaskad	/opt/antenka/amneziawg/tools/kaskad-pro-v3.1/amneziawg-go-linux-arm64	3276984	f325bd17eda77d11e6413981534010d3c3f49a23ad416d5dd63076c251a2a3c2	VERIFIED_LOCAL
-AmneziaWG/Kaskad	/opt/antenka/amneziawg/tools/kaskad-pro-v3.1/awg-linux-amd64	137360	23d29323258166183eeeb288c1f9f08b879f3707e54591b1bfb2402413f6d8d8	VERIFIED_LOCAL
-AmneziaWG/Kaskad	/opt/antenka/amneziawg/tools/kaskad-pro-v3.1/awg-linux-arm64	108568	8c3ce6b8f35711b98adb326009b769a76794028ca47bf3d7ecf4f23ad521f0cd	VERIFIED_LOCAL
-AmneziaWG/Kaskad	/opt/antenka/amneziawg/tools/kaskad-pro-v3.1/awg-quick	13492	f4bb0f5d63665ade87f0cb9f2185c43515cff09868637eb311f98f65a318722c	VERIFIED_LOCAL
+AmneziaWG/Kaskad	/opt/honestvpn/amneziawg/tools/kaskad-pro-v3.1/SHA256SUMS	501	98009057b7c5276232964202a87fb3869cfd18060be02d704bd76811adc496c3	VERIFIED_LOCAL
+AmneziaWG/Kaskad	/opt/honestvpn/amneziawg/tools/kaskad-pro-v3.1/VERSIONS.txt	1951	e278a81841dfbea3071c9be8ca098c59fb73972bb287fdf768bed74071ab8ac6	VERIFIED_LOCAL
+AmneziaWG/Kaskad	/opt/honestvpn/amneziawg/tools/kaskad-pro-v3.1/amneziawg-go-linux-amd64	3403960	75975c2965f158700d465736683ee2548cf0aa19a65040923e9f333b207e8de6	VERIFIED_LOCAL
+AmneziaWG/Kaskad	/opt/honestvpn/amneziawg/tools/kaskad-pro-v3.1/amneziawg-go-linux-arm64	3276984	f325bd17eda77d11e6413981534010d3c3f49a23ad416d5dd63076c251a2a3c2	VERIFIED_LOCAL
+AmneziaWG/Kaskad	/opt/honestvpn/amneziawg/tools/kaskad-pro-v3.1/awg-linux-amd64	137360	23d29323258166183eeeb288c1f9f08b879f3707e54591b1bfb2402413f6d8d8	VERIFIED_LOCAL
+AmneziaWG/Kaskad	/opt/honestvpn/amneziawg/tools/kaskad-pro-v3.1/awg-linux-arm64	108568	8c3ce6b8f35711b98adb326009b769a76794028ca47bf3d7ecf4f23ad521f0cd	VERIFIED_LOCAL
+AmneziaWG/Kaskad	/opt/honestvpn/amneziawg/tools/kaskad-pro-v3.1/awg-quick	13492	f4bb0f5d63665ade87f0cb9f2185c43515cff09868637eb311f98f65a318722c	VERIFIED_LOCAL

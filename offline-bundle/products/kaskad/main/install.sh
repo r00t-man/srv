@@ -347,7 +347,7 @@ show_menu() {
         
         echo -e "${YELLOW}Получить инструкции:${NC}"
         echo -e "1 способ: ${BLUE}https://t.me/Honest_vpn_8_bot${NC}"
-        echo -e "2 способ: ${BLUE}https://antenka.taplink.ws${NC}"
+        echo -e "2 способ: ${BLUE}https://status.h0nest.men${NC}"
         echo -e "3 способ: ${BLUE}https://web.tribute.tg/p/cJu${NC}"
         echo ""
         echo -e "${GREEN}💰 Задонатить каналу и автору:${NC} https://pirs.host/?ref=05Z7SHZN"

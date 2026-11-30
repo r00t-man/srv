@@ -1,4 +1,4 @@
-repo=/opt/antenka/kaskad-pro
+repo=/opt/honestvpn/kaskad-pro
 origin=https://github.com/anten-ka/kaskad-pro.git
 origin_dev=1f5bfd93c34b82d6da513d6eb6025b95ff7a0283
 origin_main=05e2c1a626b4e0c7c640a271554d377058ed6978
@@ -540,16 +540,16 @@ tools/tpl_index_mem.py 8106
 template_sha=3817af810f619753ff867982fa16a7c3fc4c2f602fc9784a39211840ce872a24
 template_gzip=ok
 runtime_sha256=
-75975c2965f158700d465736683ee2548cf0aa19a65040923e9f333b207e8de6  /opt/antenka/offline-bundle/runtime/kaskad-pro/bin/amneziawg-go-linux-amd64
-f325bd17eda77d11e6413981534010d3c3f49a23ad416d5dd63076c251a2a3c2  /opt/antenka/offline-bundle/runtime/kaskad-pro/bin/amneziawg-go-linux-arm64
-23d29323258166183eeeb288c1f9f08b879f3707e54591b1bfb2402413f6d8d8  /opt/antenka/offline-bundle/runtime/kaskad-pro/bin/awg-linux-amd64
-8c3ce6b8f35711b98adb326009b769a76794028ca47bf3d7ecf4f23ad521f0cd  /opt/antenka/offline-bundle/runtime/kaskad-pro/bin/awg-linux-arm64
-f4bb0f5d63665ade87f0cb9f2185c43515cff09868637eb311f98f65a318722c  /opt/antenka/offline-bundle/runtime/kaskad-pro/bin/awg-quick
-3817af810f619753ff867982fa16a7c3fc4c2f602fc9784a39211840ce872a24  /opt/antenka/offline-bundle/runtime/kaskad-pro/assets/templates_catalog.json.gz
+75975c2965f158700d465736683ee2548cf0aa19a65040923e9f333b207e8de6  /opt/honestvpn/offline-bundle/runtime/kaskad-pro/bin/amneziawg-go-linux-amd64
+f325bd17eda77d11e6413981534010d3c3f49a23ad416d5dd63076c251a2a3c2  /opt/honestvpn/offline-bundle/runtime/kaskad-pro/bin/amneziawg-go-linux-arm64
+23d29323258166183eeeb288c1f9f08b879f3707e54591b1bfb2402413f6d8d8  /opt/honestvpn/offline-bundle/runtime/kaskad-pro/bin/awg-linux-amd64
+8c3ce6b8f35711b98adb326009b769a76794028ca47bf3d7ecf4f23ad521f0cd  /opt/honestvpn/offline-bundle/runtime/kaskad-pro/bin/awg-linux-arm64
+f4bb0f5d63665ade87f0cb9f2185c43515cff09868637eb311f98f65a318722c  /opt/honestvpn/offline-bundle/runtime/kaskad-pro/bin/awg-quick
+3817af810f619753ff867982fa16a7c3fc4c2f602fc9784a39211840ce872a24  /opt/honestvpn/offline-bundle/runtime/kaskad-pro/assets/templates_catalog.json.gz
 binary_architecture=
-/opt/antenka/offline-bundle/kaskad-pro-dev/bin/VERSIONS.txt:             Unicode text, UTF-8 text
-/opt/antenka/offline-bundle/kaskad-pro-dev/bin/amneziawg-go-linux-amd64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=4b1eba7e369563fca95cdee18d1bfce384ecb7f0, stripped
-/opt/antenka/offline-bundle/kaskad-pro-dev/bin/amneziawg-go-linux-arm64: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, BuildID[sha1]=d87ef1eae0ae034ba44602471f41ef8bdd6fe67c, stripped
-/opt/antenka/offline-bundle/kaskad-pro-dev/bin/awg-linux-amd64:          ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8bad0a4369ac1c4b1e2219bfa7df0892247730a0, for GNU/Linux 3.2.0, not stripped
-/opt/antenka/offline-bundle/kaskad-pro-dev/bin/awg-linux-arm64:          ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=f98ccd8a8922444bf57612ffa1b1c86273a94c0a, for GNU/Linux 3.7.0, stripped
-/opt/antenka/offline-bundle/kaskad-pro-dev/bin/awg-quick:                Bourne-Again shell script, ASCII text executable
+/opt/honestvpn/offline-bundle/kaskad-pro-dev/bin/VERSIONS.txt:             Unicode text, UTF-8 text
+/opt/honestvpn/offline-bundle/kaskad-pro-dev/bin/amneziawg-go-linux-amd64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=4b1eba7e369563fca95cdee18d1bfce384ecb7f0, stripped
+/opt/honestvpn/offline-bundle/kaskad-pro-dev/bin/amneziawg-go-linux-arm64: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, BuildID[sha1]=d87ef1eae0ae034ba44602471f41ef8bdd6fe67c, stripped
+/opt/honestvpn/offline-bundle/kaskad-pro-dev/bin/awg-linux-amd64:          ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8bad0a4369ac1c4b1e2219bfa7df0892247730a0, for GNU/Linux 3.2.0, not stripped
+/opt/honestvpn/offline-bundle/kaskad-pro-dev/bin/awg-linux-arm64:          ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=f98ccd8a8922444bf57612ffa1b1c86273a94c0a, for GNU/Linux 3.7.0, stripped
+/opt/honestvpn/offline-bundle/kaskad-pro-dev/bin/awg-quick:                Bourne-Again shell script, ASCII text executable
